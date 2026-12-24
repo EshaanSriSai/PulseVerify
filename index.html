@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseVerify – Real-Time Claim & Rumor Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>PulseVerify</h1>
+      </div>
+      <p class="subtitle">Paste any WhatsApp forward, headline, or suspicious message to check its credibility in seconds.</p>
+    </header>
+
+    <main>
+      <section class="input-card">
+        <label for="messageInput">Message or headline to verify</label>
+        <textarea id="messageInput" rows="5" placeholder="Paste a forwarded message, exam notice, news headline, or health tip here..."></textarea>
+
+        <div class="samples">
+          <span>Try a sample:</span>
+          <button type="button" class="chip" data-sample="exam">Fake Exam Notice</button>
+          <button type="button" class="chip" data-sample="scam">Bank Scam Forward</button>
+          <button type="button" class="chip" data-sample="verified">Official Advisory</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="analyzeBtn" class="primary-btn">Check Credibility</button>
+          <button type="button" id="clearBtn" class="secondary-btn">Clear</button>
+        </div>
+      </section>
+
+      <section id="loadingState" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Extracting claims and scanning for red flags...</p>
+      </section>
+
+      <section id="resultsSection" class="results hidden">
+        <div class="score-banner">
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue">0</span>
+            <small>/ 100</small>
+          </div>
+          <div class="score-meta">
+            <span id="verdictBadge" class="badge">--</span>
+            <h2 id="summaryTitle">Analysis Complete</h2>
+            <p id="summaryText"></p>
+          </div>
+          <button type="button" id="copyCardBtn" class="secondary-btn">Copy WhatsApp Reply</button>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Claim-by-Claim Breakdown</h3>
+            <div id="claimsList" class="claims-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Manipulation & Red Flags</h3>
+            <div id="flagsList" class="flags-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <div class="history-header">
+          <h3>Recent Checks <small>(stored locally in your browser)</small></h3>
+          <button type="button" id="clearHistoryBtn" class="link-btn">Clear history</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="muted">No checks yet. Paste a message above to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built by <strong>Team Z (Sunkara Eshaan Sri Sai)</strong> for OpenVerse '26 • PulseVerify Prototype</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

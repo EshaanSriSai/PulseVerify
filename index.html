@@ -697,7 +697,9 @@
     }
 
     function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
     }
 
     function extractClaims(text) {

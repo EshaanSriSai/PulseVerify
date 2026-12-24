@@ -1,4 +1,4 @@
-# PulseVerify – Real-Time Claim & Rumor Checker
+# PulseVerify – Real Time Claim & Rumor Checker
 
 Built for **OpenVerse '26** by **Team Z (Sunkara Eshaan Sri Sai)**.
 

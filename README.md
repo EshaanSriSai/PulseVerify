@@ -14,4 +14,4 @@ Paste any forwarded message, news headline, or suspicious alert to get:
 Open `index.html` in any browser — no build step or dependencies required.
 
 ## Live Demo
-Add your Vercel / GitHub Pages link here once deployed.
+https://eshaansrisai.github.io/PulseVerify/

@@ -1,26 +1,24 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseVerify – Real-Time Claim & Rumor Checker</title>
+  <title>PulseVerify – Catch Rumors Before They Spread</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --surface: rgba(15, 23, 42, 0.72);
-      --surface-solid: #0f172a;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(96, 165, 250, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --cyan: #22d3ee;
-      --purple: #8b5cf6;
-      --green: #22c55e;
-      --yellow: #f59e0b;
+      --bg: #050807;
+      --surface: rgba(13, 19, 17, 0.78);
+      --border: rgba(52, 211, 153, 0.14);
+      --border-strong: rgba(52, 211, 153, 0.42);
+      --text: #f3f7f5;
+      --muted: #93a39b;
+      --emerald: #10b981;
+      --mint: #34d399;
+      --amber: #f59e0b;
+      --coral: #fb7185;
       --red: #ef4444;
     }
 
@@ -34,18 +32,18 @@
       line-height: 1.55;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.18), transparent 38%),
-        radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.16), transparent 36%),
-        radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.1), transparent 40%);
+        radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 42%);
     }
 
     .grid-bg {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 42px 42px;
+        linear-gradient(to right, rgba(52, 211, 153, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
       pointer-events: none;
       z-index: 0;
     }
@@ -55,7 +53,7 @@
       z-index: 1;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 26px 20px 64px;
     }
 
     /* Navbar */
@@ -65,95 +63,98 @@
       justify-content: space-between;
       padding: 12px 18px;
       background: var(--surface);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      margin-bottom: 40px;
+      margin-bottom: 42px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       letter-spacing: -0.02em;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--purple));
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald), #047857);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 20px rgba(59, 130, 246, 0.45);
+      font-size: 1.05rem;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.5);
     }
 
     .nav-pill {
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--mint);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--green);
-      animation: pulse 1.8s infinite;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     /* Hero */
     .hero {
       text-align: center;
-      max-width: 760px;
-      margin: 0 auto 32px;
+      max-width: 780px;
+      margin: 0 auto 34px;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.32);
-      color: #93c5fd;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #60a5fa, #22d3ee, #a78bfa);
+      background: linear-gradient(90deg, #34d399 0%, #a3e635 52%, #fbbf24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       max-width: 620px;
       margin: 0 auto;
     }
@@ -175,26 +176,34 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
     .stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.14);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.25);
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       flex-shrink: 0;
     }
 
     .stat-card strong {
       display: block;
       font-size: 0.95rem;
+      margin-bottom: 1px;
     }
 
     .stat-card span {
@@ -210,12 +219,12 @@
       border-radius: 18px;
       padding: 24px;
       margin-bottom: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
       transition: border-color 0.2s ease;
     }
 
     .card:hover {
-      border-color: rgba(148, 163, 184, 0.28);
+      border-color: rgba(52, 211, 153, 0.28);
     }
 
     .input-header {
@@ -228,8 +237,8 @@
     }
 
     .input-header label {
-      font-weight: 600;
-      font-size: 0.96rem;
+      font-weight: 700;
+      font-size: 0.98rem;
     }
 
     .char-count {
@@ -239,9 +248,9 @@
 
     textarea {
       width: 100%;
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(4, 7, 6, 0.85);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 12px;
       padding: 16px;
       font-family: inherit;
@@ -253,8 +262,8 @@
     }
 
     textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
     }
 
     .samples-row {
@@ -268,20 +277,21 @@
     }
 
     .chip {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(20, 30, 26, 0.92);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
     .chip:hover {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: var(--primary);
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--mint);
+      color: #ecfdf5;
       transform: translateY(-1px);
     }
 
@@ -292,38 +302,38 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #6366f1);
+      background: linear-gradient(135deg, #10b981, #059669 60%, #d97706);
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 0.94rem;
-      font-weight: 600;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.35);
       transition: transform 0.15s, box-shadow 0.15s;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.5);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5);
     }
 
     .btn-secondary {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(24, 34, 30, 0.85);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 20px;
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
 
     .btn-secondary:hover {
-      background: rgba(51, 65, 85, 0.9);
-      border-color: var(--border-hover);
+      background: rgba(34, 48, 42, 0.95);
+      border-color: var(--border-strong);
     }
 
     .hidden { display: none !important; }
@@ -337,8 +347,8 @@
     .spinner {
       width: 40px;
       height: 40px;
-      border: 3px solid rgba(59, 130, 246, 0.2);
-      border-top-color: var(--cyan);
+      border: 3px solid rgba(16, 185, 129, 0.2);
+      border-top-color: var(--mint);
       border-radius: 50%;
       margin: 0 auto 14px;
       animation: spin 0.75s linear infinite;
@@ -347,9 +357,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Results */
-    .fade-in {
-      animation: fadeUp 0.35s ease;
-    }
+    .fade-in { animation: fadeUp 0.35s ease; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
@@ -384,7 +392,7 @@
 
     .gauge-fill {
       fill: none;
-      stroke: var(--green);
+      stroke: var(--emerald);
       stroke-width: 10;
       stroke-linecap: round;
       stroke-dasharray: 289;
@@ -419,8 +427,8 @@
     }
 
     .score-info h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: 1.38rem;
+      font-weight: 800;
       margin: 8px 0 4px;
     }
 
@@ -443,7 +451,7 @@
 
     .badge-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .badge-yellow { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .badge-green { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.38); }
 
     .grid-two {
       display: grid;
@@ -471,8 +479,8 @@
     }
 
     .item-box {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid var(--border);
+      background: rgba(5, 9, 7, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 12px;
       padding: 14px 16px;
     }
@@ -495,8 +503,8 @@
 
     .tag-misleading { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .tag-unverified { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
-    .tag-context { background: rgba(34, 211, 238, 0.18); color: #67e8f9; }
-    .tag-verified { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .tag-context { background: rgba(251, 191, 36, 0.15); color: #fde047; }
+    .tag-verified { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
 
     .item-box p {
       font-size: 0.86rem;
@@ -515,17 +523,17 @@
     .link-btn {
       background: none;
       border: none;
-      color: #60a5fa;
+      color: var(--mint);
       font-size: 0.84rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .link-btn:hover { text-decoration: underline; }
 
     .history-row {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid var(--border);
+      background: rgba(5, 9, 7, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 10px;
       padding: 11px 14px;
       display: flex;
@@ -536,7 +544,7 @@
       transition: border-color 0.15s;
     }
 
-    .history-row:hover { border-color: var(--primary); }
+    .history-row:hover { border-color: var(--mint); }
 
     .history-text {
       font-size: 0.88rem;
@@ -566,36 +574,36 @@
       </div>
       <div class="nav-pill">
         <span class="pulse-dot"></span>
-        OpenVerse '26 Live Prototype
+        OpenVerse '26 Live
       </div>
     </nav>
 
     <header class="hero">
-      <div class="hero-badge">⚡ AI-Style Claim & Rumor Verification</div>
-      <h1>Pause. Verify. <span class="gradient-text">Then Forward.</span></h1>
-      <p>Paste any WhatsApp forward, exam notice, bank alert, or news headline to get an instant Trust Score, claim-by-claim verdicts, and manipulation warnings.</p>
+      <div class="hero-badge">⚡ Don't get fooled by viral forwards</div>
+      <h1>Catch Rumors <span class="gradient-text">Before They Spread.</span></h1>
+      <p>Drop any WhatsApp forward, exam alert, bank text, or headline below. Get an instant Trust Score, claim breakdown, and red-flag report in seconds.</p>
     </header>
 
     <section class="stats-strip">
       <div class="stat-card">
         <div class="stat-icon">🔎</div>
         <div>
-          <strong>Claim Extraction</strong>
-          <span>Splits messy forwards into testable facts</span>
+          <strong>Smart Claim Split</strong>
+          <span>Separates hype from testable facts</span>
         </div>
       </div>
       <div class="stat-card">
         <div class="stat-icon">🚩</div>
         <div>
           <strong>Red-Flag Radar</strong>
-          <span>Spots panic words, scams & fake links</span>
+          <span>Spots urgency, scams & fake links</span>
         </div>
       </div>
       <div class="stat-card">
         <div class="stat-icon">🔒</div>
         <div>
-          <strong>Privacy First</strong>
-          <span>Zero login • Saved only in your browser</span>
+          <strong>100% Private</strong>
+          <span>No login • Stored only on your device</span>
         </div>
       </div>
     </section>
@@ -608,21 +616,21 @@
       <textarea id="messageInput" rows="5" placeholder="Example: URGENT! Share to 5 groups before this gets deleted..."></textarea>
 
       <div class="samples-row">
-        <span>Try a sample:</span>
+        <span>Try one click:</span>
         <button type="button" class="chip" onclick="loadSample('exam')">📚 Fake Exam Notice</button>
         <button type="button" class="chip" onclick="loadSample('scam')">🏦 Bank Scam Forward</button>
         <button type="button" class="chip" onclick="loadSample('verified')">✅ Official Advisory</button>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-primary" onclick="runAnalysis()">✨ Check Credibility</button>
+        <button type="button" class="btn-primary" onclick="runAnalysis()">⚡ Verify Right Now</button>
         <button type="button" class="btn-secondary" onclick="clearInput()">Clear</button>
       </div>
     </section>
 
     <section id="loadingSection" class="card loading-card hidden">
       <div class="spinner"></div>
-      <p>Extracting claims and scanning for manipulation signals...</p>
+      <p>Scanning claims and checking for rumor triggers...</p>
     </section>
 
     <section id="resultsSection" class="hidden fade-in">
@@ -753,7 +761,7 @@
       let summary = "Mixed credibility signals found. Double-check an official source before forwarding.";
 
       if (score >= 75) {
-        verdict = "Likely Credible"; badgeCls = "badge-green"; color = "#22c55e";
+        verdict = "Likely Credible"; badgeCls = "badge-green"; color = "#10b981";
         summary = "No major manipulation tactics detected and the message references verifiable cues.";
       } else if (score <= 40) {
         verdict = "High Risk / Likely False"; badgeCls = "badge-red"; color = "#ef4444";
@@ -809,16 +817,16 @@
 
     function saveHistory(report) {
       try {
-        const prev = JSON.parse(localStorage.getItem("pulseverify_v2") || "[]");
+        const prev = JSON.parse(localStorage.getItem("pulseverify_v3") || "[]");
         const next = [report, ...prev.filter(i => i.text !== report.text)].slice(0, 6);
-        localStorage.setItem("pulseverify_v2", JSON.stringify(next));
+        localStorage.setItem("pulseverify_v3", JSON.stringify(next));
         renderHistory();
       } catch (e) {}
     }
 
     function renderHistory() {
       let items = [];
-      try { items = JSON.parse(localStorage.getItem("pulseverify_v2") || "[]"); } catch (e) {}
+      try { items = JSON.parse(localStorage.getItem("pulseverify_v3") || "[]"); } catch (e) {}
       if (!items.length) {
         historyList.innerHTML = `<p class="muted">No checks yet. Click a sample above or paste any message to test.</p>`;
         return;
@@ -833,7 +841,7 @@
 
     function loadFromHistory(index) {
       try {
-        const items = JSON.parse(localStorage.getItem("pulseverify_v2") || "[]");
+        const items = JSON.parse(localStorage.getItem("pulseverify_v3") || "[]");
         if (items[index]) {
           inputEl.value = items[index].text;
           charCount.textContent = `${inputEl.value.length} characters`;
@@ -843,7 +851,7 @@
     }
 
     function clearHistory() {
-      try { localStorage.removeItem("pulseverify_v2"); } catch (e) {}
+      try { localStorage.removeItem("pulseverify_v3"); } catch (e) {}
       renderHistory();
     }
 

@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #050807;
-      --surface: rgba(13, 19, 17, 0.78);
+      --surface: rgba(13, 19, 17, 0.8);
       --border: rgba(52, 211, 153, 0.14);
       --border-strong: rgba(52, 211, 153, 0.42);
       --text: #f3f7f5;
@@ -18,7 +18,6 @@
       --emerald: #10b981;
       --mint: #34d399;
       --amber: #f59e0b;
-      --coral: #fb7185;
       --red: #ef4444;
     }
 
@@ -173,16 +172,8 @@
       flex-shrink: 0;
     }
 
-    .stat-card strong {
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 1px;
-    }
-
-    .stat-card span {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .stat-card strong { display: block; font-size: 0.95rem; margin-bottom: 1px; }
+    .stat-card span { font-size: 0.8rem; color: var(--muted); }
 
     /* Glass Cards */
     .card {
@@ -196,9 +187,7 @@
       transition: border-color 0.2s ease;
     }
 
-    .card:hover {
-      border-color: rgba(52, 211, 153, 0.28);
-    }
+    .card:hover { border-color: rgba(52, 211, 153, 0.28); }
 
     .input-header {
       display: flex;
@@ -209,15 +198,8 @@
       gap: 8px;
     }
 
-    .input-header label {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .char-count {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .input-header label { font-weight: 700; font-size: 0.98rem; }
+    .char-count { font-size: 0.78rem; color: var(--muted); }
 
     textarea {
       width: 100%;
@@ -268,11 +250,7 @@
       transform: translateY(-1px);
     }
 
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn-primary {
       background: linear-gradient(135deg, #10b981, #059669 60%, #d97706);
@@ -297,8 +275,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 0.92rem;
+      padding: 11px 16px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -312,10 +290,7 @@
     .hidden { display: none !important; }
 
     /* Loading */
-    .loading-card {
-      text-align: center;
-      padding: 40px 20px;
-    }
+    .loading-card { text-align: center; padding: 40px 20px; }
 
     .spinner {
       width: 40px;
@@ -340,7 +315,7 @@
     .score-banner {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -351,18 +326,8 @@
       flex-shrink: 0;
     }
 
-    .gauge-wrap svg {
-      transform: rotate(-90deg);
-      width: 112px;
-      height: 112px;
-    }
-
-    .gauge-bg {
-      fill: none;
-      stroke: rgba(148, 163, 184, 0.16);
-      stroke-width: 10;
-    }
-
+    .gauge-wrap svg { transform: rotate(-90deg); width: 112px; height: 112px; }
+    .gauge-bg { fill: none; stroke: rgba(148, 163, 184, 0.16); stroke-width: 10; }
     .gauge-fill {
       fill: none;
       stroke: var(--emerald);
@@ -382,33 +347,14 @@
       justify-content: center;
     }
 
-    .gauge-text span {
-      font-size: 1.85rem;
-      font-weight: 800;
-      line-height: 1;
-    }
+    .gauge-text span { font-size: 1.85rem; font-weight: 800; line-height: 1; }
+    .gauge-text small { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
-    .gauge-text small {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .score-info { flex: 1; min-width: 240px; }
+    .score-info h2 { font-size: 1.38rem; font-weight: 800; margin: 8px 0 4px; }
+    .score-info p { color: var(--muted); font-size: 0.94rem; }
 
-    .score-info {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .score-info h2 {
-      font-size: 1.38rem;
-      font-weight: 800;
-      margin: 8px 0 4px;
-    }
-
-    .score-info p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .badge {
       display: inline-flex;
@@ -425,6 +371,65 @@
     .badge-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .badge-yellow { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
     .badge-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.38); }
+
+    /* Highlighted message box */
+    .highlight-box {
+      background: rgba(5, 9, 7, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .hl-flag {
+      background: rgba(239, 68, 68, 0.24);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    .hl-good {
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Breakdown bars */
+    .meter-row { margin-bottom: 12px; }
+    .meter-row:last-child { margin-bottom: 0; }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 5px;
+    }
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .action-tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
 
     .grid-two {
       display: grid;
@@ -445,11 +450,7 @@
       gap: 8px;
     }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
 
     .item-box {
       background: rgba(5, 9, 7, 0.78);
@@ -479,11 +480,7 @@
     .tag-context { background: rgba(251, 191, 36, 0.15); color: #fde047; }
     .tag-verified { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
 
-    .item-box p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
+    .item-box p { font-size: 0.86rem; color: var(--muted); margin-top: 5px; }
 
     /* History */
     .history-top {
@@ -550,29 +547,29 @@
     <header class="hero">
       <div class="hero-badge">⚡ Don't get fooled by viral forwards</div>
       <h1>Catch Rumors <span class="gradient-text">Before They Spread.</span></h1>
-      <p>Drop any WhatsApp forward, exam alert, bank text, or headline below. Get an instant Trust Score, claim breakdown, and red-flag report in seconds.</p>
+      <p>Drop any WhatsApp forward, exam alert, bank text, or health tip below. Get an instant Trust Score, inline red-flag highlights, and a shareable Verdict Card.</p>
     </header>
 
     <section class="stats-strip">
       <div class="stat-card">
         <div class="stat-icon">🔎</div>
         <div>
-          <strong>Smart Claim Split</strong>
-          <span>Separates hype from testable facts</span>
+          <strong>Inline Highlights</strong>
+          <span>Pins exact rumor words inside the text</span>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🚩</div>
+        <div class="stat-icon">📊</div>
         <div>
-          <strong>Red-Flag Radar</strong>
-          <span>Spots urgency, scams & fake links</span>
+          <strong>Score Breakdown</strong>
+          <span>Shows exactly why a score dropped</span>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🔒</div>
+        <div class="stat-icon">🖼️</div>
         <div>
-          <strong>100% Private</strong>
-          <span>No login • Stored only on your device</span>
+          <strong>Shareable Card</strong>
+          <span>Download a PNG verdict for WhatsApp</span>
         </div>
       </div>
     </section>
@@ -588,6 +585,7 @@
         <span>Try one click:</span>
         <button type="button" class="chip" onclick="loadSample('exam')">📚 Fake Exam Notice</button>
         <button type="button" class="chip" onclick="loadSample('scam')">🏦 Bank Scam Forward</button>
+        <button type="button" class="chip" onclick="loadSample('health')">🧪 Health Hoax</button>
         <button type="button" class="chip" onclick="loadSample('verified')">✅ Official Advisory</button>
       </div>
 
@@ -599,7 +597,7 @@
 
     <section id="loadingSection" class="card loading-card hidden">
       <div class="spinner"></div>
-      <p>Scanning claims and checking for rumor triggers...</p>
+      <p>Scanning claims, highlighting triggers, and calculating score...</p>
     </section>
 
     <section id="resultsSection" class="hidden fade-in">
@@ -619,7 +617,22 @@
           <h2 id="summaryTitle">Analysis Complete</h2>
           <p id="summaryText"></p>
         </div>
-        <button type="button" id="copyBtn" class="btn-secondary" onclick="copySummary()">📋 Copy WhatsApp Reply</button>
+        <div class="result-actions">
+          <button type="button" id="copyBtn" class="btn-secondary" onclick="copySummary()">📋 Copy Reply</button>
+          <button type="button" class="btn-primary" style="padding:11px 16px;font-size:0.88rem;" onclick="downloadCard()">⬇️ Download Verdict PNG</button>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <div class="panel-title">🔍 Highlighted Message</div>
+          <div id="highlightedMessage" class="highlight-box"></div>
+          <div id="actionTip" class="action-tip"></div>
+        </div>
+        <div class="card">
+          <div class="panel-title">📊 Why This Score?</div>
+          <div id="scoreBreakdown"></div>
+        </div>
       </div>
 
       <div class="grid-two">
@@ -649,20 +662,25 @@
     </footer>
   </div>
 
+  <canvas id="cardCanvas" width="1080" height="620" class="hidden"></canvas>
+
   <script>
     const SAMPLES = {
       exam: "URGENT!! Share to 5 groups before this gets deleted!! All semester exams across universities are officially cancelled tomorrow and everyone will be promoted with full marks. Forward fast so every student knows!",
       scam: "BREAKING: Your bank account will be blocked in 2 hours! Click http://bit.ly/free-kyc-update immediately and enter your OTP to claim Rs. 5,000 government cashback. Share with family now!",
+      health: "Doctors don't want you to know this! Drinking boiled lemon water with garlic cures diabetes 100% guaranteed in 3 days. Forward this miracle tip to everyone before it gets deleted!",
       verified: "According to the official press release published on the Ministry portal, registration for the annual scholarship scheme remains open until 31 January 2027. Applicants should submit forms only on the official .gov.in website."
     };
 
     const RED_FLAGS = [
-      { pattern: /\b(urgent|breaking|immediately|right now|within \d+ hours?|alert)\b/i, label: "Artificial Urgency", detail: "Tries to rush you into acting or forwarding before you stop to think." },
-      { pattern: /\b(share to \d+|forward fast|before (it|this) gets deleted|share with family|forward this)\b/i, label: "Viral Forward Pressure", detail: "Classic chain-message tactic used to spread rumors quickly." },
-      { pattern: /\b(bit\.ly|tinyurl|free-kyc|otp|password|click here|bank account)\b/i, label: "Phishing / Scam Signal", detail: "Requests sensitive info, threatens account loss, or uses shortened links." },
-      { pattern: /\b(100%|guaranteed|everyone will|officially cancelled|free rs\.?|cashback)\b/i, label: "Absolute / Too-Good-to-Be-True Claim", detail: "Uses sweeping promises without citing a verifiable official notice." },
-      { pattern: /!{2,}/, label: "Sensationalist Punctuation", detail: "Heavy use of exclamation marks is a common emotional trigger in misinformation." }
+      { pattern: /\b(urgent|breaking|immediately|right now|within \d+ hours?|alert)\b/gi, label: "Artificial Urgency", group: "urgency", penalty: 18, detail: "Tries to rush you into acting or forwarding before you stop to think." },
+      { pattern: /\b(share to \d+|forward fast|before (it|this) gets deleted|share with family|forward this)\b/gi, label: "Viral Forward Pressure", group: "urgency", penalty: 16, detail: "Classic chain-message tactic used to spread rumors quickly." },
+      { pattern: /\b(bit\.ly|tinyurl|free-kyc|otp|password|click here|bank account)\b/gi, label: "Phishing / Scam Signal", group: "scam", penalty: 24, detail: "Requests sensitive info, threatens account loss, or uses shortened links." },
+      { pattern: /\b(100%|guaranteed|everyone will|officially cancelled|free rs\.?|cashback|miracle|cures? \w+ 100%|doctors don't want)\b/gi, label: "Absolute / Miracle Claim", group: "hype", penalty: 18, detail: "Uses sweeping promises without citing a verifiable official notice or study." },
+      { pattern: /!{2,}/g, label: "Sensationalist Punctuation", group: "hype", penalty: 10, detail: "Heavy use of exclamation marks is a common emotional trigger in misinformation." }
     ];
+
+    const GOOD_CUE_REGEX = /\b(official|press release|ministry|\.gov\.in|portal|according to)\b/gi;
 
     const inputEl = document.getElementById("messageInput");
     const charCount = document.getElementById("charCount");
@@ -673,6 +691,9 @@
     const verdictBadge = document.getElementById("verdictBadge");
     const summaryTitle = document.getElementById("summaryTitle");
     const summaryText = document.getElementById("summaryText");
+    const highlightedMessage = document.getElementById("highlightedMessage");
+    const actionTip = document.getElementById("actionTip");
+    const scoreBreakdown = document.getElementById("scoreBreakdown");
     const claimsList = document.getElementById("claimsList");
     const flagsList = document.getElementById("flagsList");
     const historyList = document.getElementById("historyList");
@@ -702,12 +723,21 @@
       return div.innerHTML;
     }
 
+    function highlightText(rawText) {
+      let safe = escapeHtml(rawText);
+      const redTerms = /\b(urgent|breaking|immediately|right now|within \d+ hours?|alert|share to \d+|forward fast|before it gets deleted|before this gets deleted|share with family|forward this|bit\.ly|tinyurl|free-kyc|otp|password|click here|bank account|100%|guaranteed|everyone will|officially cancelled|cashback|miracle|doctors don't want)\b|!{2,}/gi;
+      const goodTerms = /\b(official|press release|ministry|\.gov\.in|portal|according to)\b/gi;
+      safe = safe.replace(goodTerms, m => `<span class="hl-good">${m}</span>`);
+      safe = safe.replace(redTerms, m => `<span class="hl-flag">${m}</span>`);
+      return safe;
+    }
+
     function extractClaims(text) {
       const sentences = text.replace(/\n+/g, " ").split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 8);
       const list = sentences.length ? sentences : [text.trim()];
       return list.slice(0, 4).map(s => {
-        if (/\b(otp|bit\.ly|blocked|cashback|cancelled|deleted|share to|scam|fake)\b/i.test(s)) {
-          return { text: s, status: "Misleading", cls: "tag-misleading", reason: "Contains high-risk rumor or scam phrasing without a verifiable primary source." };
+        if (/\b(otp|bit\.ly|blocked|cashback|cancelled|deleted|share to|scam|fake|cures|miracle)\b/i.test(s)) {
+          return { text: s, status: "Misleading", cls: "tag-misleading", reason: "Contains high-risk rumor, hoax, or scam phrasing without a verifiable primary source." };
         }
         if (/\b(urgent|breaking|guaranteed|everyone|100%|forward)\b/i.test(s)) {
           return { text: s, status: "Unverified", cls: "tag-unverified", reason: "Makes a sweeping or urgent claim. Cross-check with an official notice before sharing." };
@@ -720,26 +750,81 @@
     }
 
     function analyze(text) {
-      const flags = RED_FLAGS.filter(r => r.pattern.test(text));
+      const flags = RED_FLAGS.filter(r => {
+        r.pattern.lastIndex = 0;
+        return r.pattern.test(text);
+      });
       const claims = extractClaims(text);
-      const hasOfficial = /\b(official|press release|ministry|\.gov\.in|according to)\b/i.test(text);
+      GOOD_CUE_REGEX.lastIndex = 0;
+      const hasOfficial = GOOD_CUE_REGEX.test(text);
 
-      let score = 70 - flags.length * 16 + (hasOfficial ? 20 : 0);
+      let urgencyPenalty = 0;
+      let scamPenalty = 0;
+      let hypePenalty = 0;
+
+      flags.forEach(f => {
+        if (f.group === "urgency") urgencyPenalty += f.penalty;
+        if (f.group === "scam") scamPenalty += f.penalty;
+        if (f.group === "hype") hypePenalty += f.penalty;
+      });
+
+      const sourceBonus = hasOfficial ? 20 : 0;
+      let score = 72 - urgencyPenalty - scamPenalty - hypePenalty + sourceBonus;
       if (/bank scam/i.test(text) && text.length < 30) score = 22;
       score = Math.max(8, Math.min(95, score));
 
-      let verdict = "Needs Verification", badgeCls = "badge-yellow", color = "#f59e0b";
+      let verdict = "Needs Verification";
+      let badgeCls = "badge-yellow";
+      let color = "#f59e0b";
       let summary = "Mixed credibility signals found. Double-check an official source before forwarding.";
+      let tip = "What to do: Search the exact headline + 'official notice' or check a trusted news source before sharing.";
 
       if (score >= 75) {
-        verdict = "Likely Credible"; badgeCls = "badge-green"; color = "#10b981";
+        verdict = "Likely Credible";
+        badgeCls = "badge-green";
+        color = "#10b981";
         summary = "No major manipulation tactics detected and the message references verifiable cues.";
+        tip = "What to do: Still verify the URL ends in .gov.in or an official domain before submitting any personal details.";
       } else if (score <= 40) {
-        verdict = "High Risk / Likely False"; badgeCls = "badge-red"; color = "#ef4444";
+        verdict = "High Risk / Likely False";
+        badgeCls = "badge-red";
+        color = "#ef4444";
         summary = "Multiple rumor or scam patterns detected. Do not click links or forward this message.";
+        tip = "What to do: Do NOT forward or share any OTP/link. Reply with the PulseVerify Verdict Card to warn the group.";
       }
 
-      return { text, score, verdict, badgeCls, color, summary, flags, claims };
+      return {
+        text,
+        score,
+        verdict,
+        badgeCls,
+        color,
+        summary,
+        tip,
+        flags,
+        claims,
+        breakdown: { urgencyPenalty, scamPenalty, hypePenalty, sourceBonus }
+      };
+    }
+
+    function renderBreakdown(b) {
+      const rows = [
+        { label: "Urgency & Forward Pressure", val: `-${b.urgencyPenalty}`, pct: Math.min(100, b.urgencyPenalty * 2.5), color: "#f59e0b" },
+        { label: "Scam / Phishing Risk", val: `-${b.scamPenalty}`, pct: Math.min(100, b.scamPenalty * 3), color: "#ef4444" },
+        { label: "Hype & Miracle Claims", val: `-${b.hypePenalty}`, pct: Math.min(100, b.hypePenalty * 3), color: "#fb7185" },
+        { label: "Official Source Bonus", val: `+${b.sourceBonus}`, pct: Math.min(100, b.sourceBonus * 4), color: "#10b981" }
+      ];
+      scoreBreakdown.innerHTML = rows.map(r => `
+        <div class="meter-row">
+          <div class="meter-label">
+            <span>${r.label}</span>
+            <strong style="color:${r.color};">${r.val}</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" style="width:${r.pct}%;background:${r.color};"></div>
+          </div>
+        </div>
+      `).join("");
     }
 
     function renderReport(report) {
@@ -753,6 +838,10 @@
       verdictBadge.className = `badge ${report.badgeCls}`;
       summaryTitle.textContent = `${report.verdict} (${report.score}/100)`;
       summaryText.textContent = report.summary;
+
+      highlightedMessage.innerHTML = highlightText(report.text);
+      actionTip.textContent = report.tip;
+      renderBreakdown(report.breakdown);
 
       claimsList.innerHTML = report.claims.map(c => `
         <div class="item-box">
@@ -786,18 +875,87 @@
       }, 450);
     }
 
+    function downloadCard() {
+      if (!latestReport) return;
+      const canvas = document.getElementById("cardCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#050807";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Border card
+      ctx.fillStyle = "#0d1311";
+      ctx.strokeStyle = latestReport.color;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 1000, 540, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      // Header
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 32px Inter, Arial, sans-serif";
+      ctx.fillText("🛡️ PulseVerify Verdict Card", 90, 120);
+
+      // Score circle
+      ctx.beginPath();
+      ctx.arc(170, 270, 82, 0, Math.PI * 2);
+      ctx.strokeStyle = latestReport.color;
+      ctx.lineWidth = 14;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f3f7f5";
+      ctx.font = "900 58px Inter, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${latestReport.score}`, 170, 286);
+      ctx.font = "500 22px Inter, Arial, sans-serif";
+      ctx.fillStyle = "#93a39b";
+      ctx.fillText("/ 100", 170, 320);
+
+      // Verdict text
+      ctx.textAlign = "left";
+      ctx.fillStyle = latestReport.color;
+      ctx.font = "800 44px Inter, Arial, sans-serif";
+      ctx.fillText(latestReport.verdict, 290, 250);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "400 24px Inter, Arial, sans-serif";
+      const snippet = latestReport.text.length > 95 ? latestReport.text.slice(0, 95) + "..." : latestReport.text;
+      ctx.fillText(snippet.slice(0, 48), 290, 305);
+      if (snippet.length > 48) ctx.fillText(snippet.slice(48), 290, 338);
+
+      // Red flags line
+      ctx.fillStyle = "#fcd34d";
+      ctx.font = "600 24px Inter, Arial, sans-serif";
+      const flagText = latestReport.flags.length
+        ? "Red flags: " + latestReport.flags.map(f => f.label).slice(0, 3).join(" • ")
+        : "No major red flags detected";
+      ctx.fillText(flagText, 90, 445);
+
+      // Footer
+      ctx.fillStyle = "#93a39b";
+      ctx.font = "500 22px Inter, Arial, sans-serif";
+      ctx.fillText("Pause. Verify. Then Forward.  |  Team Z • OpenVerse '26", 90, 525);
+
+      const link = document.createElement("a");
+      link.download = `pulseverify-verdict-${latestReport.score}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
     function saveHistory(report) {
       try {
-        const prev = JSON.parse(localStorage.getItem("pulseverify_v3") || "[]");
+        const prev = JSON.parse(localStorage.getItem("pulseverify_v4") || "[]");
         const next = [report, ...prev.filter(i => i.text !== report.text)].slice(0, 6);
-        localStorage.setItem("pulseverify_v3", JSON.stringify(next));
+        localStorage.setItem("pulseverify_v4", JSON.stringify(next));
         renderHistory();
       } catch (e) {}
     }
 
     function renderHistory() {
       let items = [];
-      try { items = JSON.parse(localStorage.getItem("pulseverify_v3") || "[]"); } catch (e) {}
+      try { items = JSON.parse(localStorage.getItem("pulseverify_v4") || "[]"); } catch (e) {}
       if (!items.length) {
         historyList.innerHTML = `<p class="muted">No checks yet. Click a sample above or paste any message to test.</p>`;
         return;
@@ -812,7 +970,7 @@
 
     function loadFromHistory(index) {
       try {
-        const items = JSON.parse(localStorage.getItem("pulseverify_v3") || "[]");
+        const items = JSON.parse(localStorage.getItem("pulseverify_v4") || "[]");
         if (items[index]) {
           inputEl.value = items[index].text;
           charCount.textContent = `${inputEl.value.length} characters`;
@@ -822,7 +980,7 @@
     }
 
     function clearHistory() {
-      try { localStorage.removeItem("pulseverify_v3"); } catch (e) {}
+      try { localStorage.removeItem("pulseverify_v4"); } catch (e) {}
       renderHistory();
     }
 
@@ -832,7 +990,7 @@
       try {
         await navigator.clipboard.writeText(msg);
         copyBtn.textContent = "Copied ✓";
-        setTimeout(() => copyBtn.textContent = "📋 Copy WhatsApp Reply", 1600);
+        setTimeout(() => copyBtn.textContent = "📋 Copy Reply", 1600);
       } catch (e) {
         alert(msg);
       }

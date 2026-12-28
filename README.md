@@ -1,6 +1,6 @@
 # PulseVerify – Real-Time Claim & Rumor Checker
 
-Built for **OpenVerse '26** (Round 2 Prototype) by **Team Z (Sunkara Eshaan Sri Sai)**.
+Built for **OpenVerse '26** by **Team Z (Sunkara Eshaan Sri Sai)**.
 
 - **Live Prototype:** https://eshaansrisai.github.io/PulseVerify/
 - **Repository:** https://github.com/EshaanSriSai/PulseVerify

@@ -4,6 +4,7 @@ Built for **OpenVerse '26** (Round 2 Prototype) by **Team Z (Sunkara Eshaan Sri 
 
 - **Live Prototype:** https://eshaansrisai.github.io/PulseVerify/
 - **Repository:** https://github.com/EshaanSriSai/PulseVerify
+- **Presentation (PPT):** https://docs.google.com/presentation/d/1Cxc7xBmX04mOs4QQroGTRCT-xsGYf8cd/edit?usp=sharing&ouid=109521147235434990415&rtpof=true&sd=true
 
 ## What It Does
 
@@ -20,8 +21,8 @@ Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline to
 
 ## Presentation Deck
 
-A 10-slide **OpenVerse '26 Round 2** deck matching the Midnight Obsidian theme is prepared for assembly in PowerPoint / Google Slides / Canva (with clickable links on the closing slide).
+A 10-slide **OpenVerse '26 Round 2** deck matching the Midnight Obsidian theme is available above (with clickable links on the closing slide).
 
 ## Run Locally
 
-Open `index.html` in any modern browser—no build step, server
+Open `index.html` in any modern browser—no build step, server, or external dependencies required.

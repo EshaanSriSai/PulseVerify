@@ -1,17 +1,27 @@
-# PulseVerify – Real Time Claim & Rumor Checker
+# PulseVerify – Real-Time Claim & Rumor Checker
 
-Built for **OpenVerse '26** by **Team Z (Sunkara Eshaan Sri Sai)**.
+Built for **OpenVerse '26** (Round 2 Prototype) by **Team Z (Sunkara Eshaan Sri Sai)**.
+
+- **Live Prototype:** https://eshaansrisai.github.io/PulseVerify/
+- **Repository:** https://github.com/EshaanSriSai/PulseVerify
 
 ## What It Does
-Paste any forwarded message, news headline, or suspicious alert to get:
-- **0–100 Trust Score** at a glance
-- **Claim-by-claim breakdown** (*Verified*, *Misleading*, *Unverified*, *Needs Context*)
-- **Red-flag detection** for artificial urgency, chain-forward pressure, and phishing links
-- **One-click WhatsApp reply summary** to stop rumors inside group chats
-- **Privacy-first history** stored locally in the browser (`localStorage`)
+
+Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline to get:
+
+- **Zero-placeholder standby state (`-- / 100`)** on load—the radar and **Final Declaration** only populate after user interaction or sample selection
+- **Two-column Midnight Obsidian UI** (`#050807`) with emerald (`#10b981`) and amber (`#f59e0b`) accents, `Space Grotesk` + `Inter` typography, and a dynamic right-hand **Live Analysis Preview / Final Declaration** arc gauge
+- **0–100 Trust Score & rule-based breakdown** (base 72 with urgency, phishing, and hype penalties plus official-source bonuses)
+- **Inline message highlighting** for red flags, official cues, and verification codes
+- **Claim-by-claim breakdown** (*Verified*, *Misleading*, *Unverified*, *Needs Context*, *OTP / Auth SMS*)
+- **Multilingual OTP & safety guard** detecting English and Tamil verification codes with do-not-share warnings
+- **One-click Verdict Card PNG export** rendered client-side via HTML5 Canvas, plus a copyable reply summary
+- **Privacy-first local history** stored in the browser (`localStorage`) with no login or backend database
+
+## Presentation Deck
+
+A 10-slide **OpenVerse '26 Round 2** deck matching the Midnight Obsidian theme is prepared for assembly in PowerPoint / Google Slides / Canva (with clickable links on the closing slide).
 
 ## Run Locally
-Open `index.html` in any browser — no build step or dependencies required.
 
-## Live Demo
-https://eshaansrisai.github.io/PulseVerify/
+Open `index.html` in any modern browser—no build step, server

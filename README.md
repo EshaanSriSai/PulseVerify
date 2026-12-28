@@ -4,8 +4,7 @@ Built for **OpenVerse '26** by **Team Z (Sunkara Eshaan Sri Sai)**.
 
 - **Live Prototype:** https://eshaansrisai.github.io/PulseVerify/
 - **Repository:** https://github.com/EshaanSriSai/PulseVerify
-- **Presentation (PPT):** https://docs.google.com/presentation/d/1Cxc7xBmX04mOs4QQroGTRCT-xsGYf8cd/edit?usp=sharing&ouid=109521147235434990415&rtpof=true&sd=true
-
+- **Presentation (PPT):** https://drive.google.com/file/d/1JPLUhV7u6Xfws6zCCoDCzJuRBLyBLaMp/view?usp=sharing
 ## What It Does
 
 Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline to get:

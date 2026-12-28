@@ -262,8 +262,8 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 10px #ef4444;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
       transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
@@ -292,7 +292,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 2.35rem;
       font-weight: 700;
-      color: #ef4444;
+      color: #34d399;
       line-height: 1;
       transition: color 0.35s ease;
     }
@@ -392,9 +392,9 @@
     }
 
     .preview-action {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 0.74rem;
@@ -755,50 +755,48 @@
       <aside class="preview-card" id="previewCard" aria-label="Live Analysis Preview">
         <div class="preview-head">
           <span class="status-dot" id="previewDot"></span>
-          <span id="previewTitle">Live Analysis Preview</span>
+          <span id="previewTitle">PulseVerify Radar • Standby</span>
         </div>
 
         <div class="arc-wrap">
           <svg viewBox="0 0 210 118">
             <path d="M 22 105 A 83 83 0 0 1 188 105" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="14" stroke-linecap="round"/>
-            <path id="previewArcFill" d="M 22 105 A 83 83 0 0 1 188 105" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round" stroke-dasharray="261" stroke-dashoffset="240"/>
+            <path id="previewArcFill" d="M 22 105 A 83 83 0 0 1 188 105" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" stroke-dasharray="261" stroke-dashoffset="261"/>
           </svg>
           <div class="arc-text">
-            <div class="arc-score" id="previewScore">8 <span>/ 100</span></div>
+            <div class="arc-score" id="previewScore">-- <span>/ 100</span></div>
             <div class="arc-label">Trust Score</div>
           </div>
         </div>
 
         <div class="preview-pill-center">
-          <span class="badge badge-red" id="previewBadge">⚠ High Risk / Likely False</span>
+          <span class="badge badge-green" id="previewBadge">🛡️ Ready to Analyze</span>
         </div>
 
-        <div class="preview-sub" id="previewFlagsHeading">Red Flags Detected</div>
+        <div class="preview-sub" id="previewFlagsHeading">Status</div>
         <div class="flag-pills" id="previewFlags">
-          <span class="flag-pill">🚩 Artificial Urgency</span>
-          <span class="flag-pill">🚩 Viral Pressure</span>
-          <span class="flag-pill">🚩 Phishing Risk</span>
-          <span class="flag-pill">🚩 Absolute Promise</span>
+          <span class="flag-pill flag-pill-good">Paste any message below</span>
+          <span class="flag-pill flag-pill-cyan">Or click a sample chip</span>
         </div>
 
         <div class="mini-box">
           <div class="mini-box-title">Why This Score?</div>
           <div class="mini-bar-row">
-            <span id="pBar1Label">Forward Pressure: Max</span>
-            <div class="mini-track"><div class="mini-fill" id="pBar1Fill" style="width:96%;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);"></div></div>
+            <span id="pBar1Label">Forward Pressure: Waiting</span>
+            <div class="mini-track"><div class="mini-fill" id="pBar1Fill" style="width:0%;background:#475569;"></div></div>
           </div>
           <div class="mini-bar-row">
-            <span id="pBar2Label">Phishing Signal: High</span>
-            <div class="mini-track"><div class="mini-fill" id="pBar2Fill" style="width:72%;background:linear-gradient(90deg,#10b981,#f59e0b);"></div></div>
+            <span id="pBar2Label">Phishing Signal: Waiting</span>
+            <div class="mini-track"><div class="mini-fill" id="pBar2Fill" style="width:0%;background:#475569;"></div></div>
           </div>
           <div class="mini-bar-row">
-            <span id="pBar3Label">Source Verification: None</span>
-            <div class="mini-track"><div class="mini-fill" id="pBar3Fill" style="width:6%;background:#475569;"></div></div>
+            <span id="pBar3Label">Source Verification: Waiting</span>
+            <div class="mini-track"><div class="mini-fill" id="pBar3Fill" style="width:0%;background:#475569;"></div></div>
           </div>
         </div>
 
         <div class="preview-action" id="previewAction">
-          ⓘ Action: Do Not Forward • Share Warning Card
+          ⓘ Paste text or click a sample to run live scan
         </div>
       </aside>
     </section>
@@ -923,7 +921,6 @@
     const historyList = document.getElementById("historyList");
     const copyBtn = document.getElementById("copyBtn");
 
-    // Preview card refs
     const previewCard = document.getElementById("previewCard");
     const previewDot = document.getElementById("previewDot");
     const previewTitle = document.getElementById("previewTitle");
@@ -951,6 +948,31 @@
       charCount.textContent = `${inputEl.value.length} characters`;
     });
 
+    function resetPreviewCard() {
+      previewTitle.textContent = "PulseVerify Radar • Standby";
+      previewDot.style.background = "#10b981";
+      previewDot.style.boxShadow = "0 0 10px #10b981";
+      previewCard.style.borderColor = "rgba(148, 163, 184, 0.18)";
+      previewArcFill.style.stroke = "#10b981";
+      previewArcFill.style.strokeDashoffset = 261;
+      previewScore.style.color = "#34d399";
+      previewScore.innerHTML = `-- <span>/ 100</span>`;
+      previewBadge.className = "badge badge-green";
+      previewBadge.textContent = "🛡️ Ready to Analyze";
+      previewFlagsHeading.textContent = "Status";
+      previewFlags.innerHTML = `<span class="flag-pill flag-pill-good">Paste any message below</span><span class="flag-pill flag-pill-cyan">Or click a sample chip</span>`;
+      pBar1Label.textContent = "Forward Pressure: Waiting";
+      pBar1Fill.style.width = "0%";
+      pBar2Label.textContent = "Phishing Signal: Waiting";
+      pBar2Fill.style.width = "0%";
+      pBar3Label.textContent = "Source Verification: Waiting";
+      pBar3Fill.style.width = "0%";
+      previewAction.textContent = "ⓘ Paste text or click a sample to run live scan";
+      previewAction.style.color = "#6ee7b7";
+      previewAction.style.background = "rgba(16,185,129,0.12)";
+      previewAction.style.borderColor = "rgba(52,211,153,0.35)";
+    }
+
     function loadSample(key) {
       inputEl.value = SAMPLES[key];
       charCount.textContent = `${inputEl.value.length} characters`;
@@ -961,6 +983,7 @@
       inputEl.value = "";
       charCount.textContent = "0 characters";
       resultsEl.classList.add("hidden");
+      resetPreviewCard();
     }
 
     function escapeHtml(str) {

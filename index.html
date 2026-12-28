@@ -19,6 +19,7 @@
       --mint: #34d399;
       --amber: #f59e0b;
       --red: #ef4444;
+      --cyan: #06b6d4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -371,6 +372,7 @@
     .badge-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .badge-yellow { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
     .badge-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.38); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.18); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.38); }
 
     /* Highlighted message box */
     .highlight-box {
@@ -380,6 +382,7 @@
       padding: 16px;
       font-size: 0.96rem;
       line-height: 1.75;
+      word-break: break-word;
     }
 
     .hl-flag {
@@ -395,6 +398,15 @@
       background: rgba(16, 185, 129, 0.22);
       color: #a7f3d0;
       border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    .hl-otp {
+      background: rgba(6, 182, 212, 0.22);
+      color: #a5f3fc;
+      border: 1px solid rgba(6, 182, 212, 0.45);
       border-radius: 5px;
       padding: 1px 5px;
       font-weight: 600;
@@ -479,6 +491,7 @@
     .tag-unverified { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
     .tag-context { background: rgba(251, 191, 36, 0.15); color: #fde047; }
     .tag-verified { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .tag-otp { background: rgba(6, 182, 212, 0.22); color: #67e8f9; }
 
     .item-box p { font-size: 0.86rem; color: var(--muted); margin-top: 5px; }
 
@@ -547,7 +560,7 @@
     <header class="hero">
       <div class="hero-badge">⚡ Don't get fooled by viral forwards</div>
       <h1>Catch Rumors <span class="gradient-text">Before They Spread.</span></h1>
-      <p>Drop any WhatsApp forward, exam alert, bank text, or health tip below. Get an instant Trust Score, inline red-flag highlights, and a shareable Verdict Card.</p>
+      <p>Drop any WhatsApp forward, exam alert, bank text, OTP SMS, or health tip below. Get an instant Trust Score, inline highlights, and a shareable Verdict Card.</p>
     </header>
 
     <section class="stats-strip">
@@ -555,7 +568,7 @@
         <div class="stat-icon">🔎</div>
         <div>
           <strong>Inline Highlights</strong>
-          <span>Pins exact rumor words inside the text</span>
+          <span>Pins exact rumor words & OTP cues</span>
         </div>
       </div>
       <div class="stat-card">
@@ -586,6 +599,7 @@
         <button type="button" class="chip" onclick="loadSample('exam')">📚 Fake Exam Notice</button>
         <button type="button" class="chip" onclick="loadSample('scam')">🏦 Bank Scam Forward</button>
         <button type="button" class="chip" onclick="loadSample('health')">🧪 Health Hoax</button>
+        <button type="button" class="chip" onclick="loadSample('otp')">🔑 OTP SMS Check</button>
         <button type="button" class="chip" onclick="loadSample('verified')">✅ Official Advisory</button>
       </div>
 
@@ -669,6 +683,7 @@
       exam: "URGENT!! Share to 5 groups before this gets deleted!! All semester exams across universities are officially cancelled tomorrow and everyone will be promoted with full marks. Forward fast so every student knows!",
       scam: "BREAKING: Your bank account will be blocked in 2 hours! Click http://bit.ly/free-kyc-update immediately and enter your OTP to claim Rs. 5,000 government cashback. Share with family now!",
       health: "Doctors don't want you to know this! Drinking boiled lemon water with garlic cures diabetes 100% guaranteed in 3 days. Forward this miracle tip to everyone before it gets deleted!",
+      otp: "<#> 1234 is your verification code for ExampleApp. Do not share this code with anyone. AbC123xYz99",
       verified: "According to the official press release published on the Ministry portal, registration for the annual scholarship scheme remains open until 31 January 2027. Applicants should submit forms only on the official .gov.in website."
     };
 
@@ -681,6 +696,7 @@
     ];
 
     const GOOD_CUE_REGEX = /\b(official|press release|ministry|\.gov\.in|portal|according to)\b/gi;
+    const OTP_REGEX = /(<#>|\b(verification code|one[- ]time password|login code|fampayppi|otp is|is your .* code)\b|சரிபார்ப்புக் குறியீடு)/i;
 
     const inputEl = document.getElementById("messageInput");
     const charCount = document.getElementById("charCount");
@@ -727,12 +743,22 @@
       let safe = escapeHtml(rawText);
       const redTerms = /\b(urgent|breaking|immediately|right now|within \d+ hours?|alert|share to \d+|forward fast|before it gets deleted|before this gets deleted|share with family|forward this|bit\.ly|tinyurl|free-kyc|otp|password|click here|bank account|100%|guaranteed|everyone will|officially cancelled|cashback|miracle|doctors don't want)\b|!{2,}/gi;
       const goodTerms = /\b(official|press release|ministry|\.gov\.in|portal|according to)\b/gi;
+      const otpTerms = /(<#>|\b(verification code|one[- ]time password|login code|fampayppi)\b|சரிபார்ப்புக் குறியீடு)/gi;
+      safe = safe.replace(otpTerms, m => `<span class="hl-otp">${m}</span>`);
       safe = safe.replace(goodTerms, m => `<span class="hl-good">${m}</span>`);
       safe = safe.replace(redTerms, m => `<span class="hl-flag">${m}</span>`);
       return safe;
     }
 
-    function extractClaims(text) {
+    function extractClaims(text, isOtpOnly) {
+      if (isOtpOnly) {
+        return [{
+          text: text.trim(),
+          status: "OTP / Auth SMS",
+          cls: "tag-otp",
+          reason: "Automated one-time verification code or app-binding SMS. Not a public rumor, but sensitive to share."
+        }];
+      }
       const sentences = text.replace(/\n+/g, " ").split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 8);
       const list = sentences.length ? sentences : [text.trim()];
       return list.slice(0, 4).map(s => {
@@ -754,9 +780,26 @@
         r.pattern.lastIndex = 0;
         return r.pattern.test(text);
       });
-      const claims = extractClaims(text);
       GOOD_CUE_REGEX.lastIndex = 0;
       const hasOfficial = GOOD_CUE_REGEX.test(text);
+      const isOtpOnly = OTP_REGEX.test(text) && flags.length === 0;
+
+      const claims = extractClaims(text, isOtpOnly);
+
+      if (isOtpOnly) {
+        return {
+          text,
+          score: 85,
+          verdict: "Verification Code (OTP)",
+          badgeCls: "badge-cyan",
+          color: "#06b6d4",
+          summary: "This looks like a legitimate automated OTP or app device-verification SMS.",
+          tip: "Security Reminder: NEVER share this code with anyone—not even someone claiming to be bank/app support. Only enter it directly in the official app.",
+          flags: [],
+          claims,
+          breakdown: { urgencyPenalty: 0, scamPenalty: 0, hypePenalty: 0, sourceBonus: 13 }
+        };
+      }
 
       let urgencyPenalty = 0;
       let scamPenalty = 0;
@@ -812,7 +855,7 @@
         { label: "Urgency & Forward Pressure", val: `-${b.urgencyPenalty}`, pct: Math.min(100, b.urgencyPenalty * 2.5), color: "#f59e0b" },
         { label: "Scam / Phishing Risk", val: `-${b.scamPenalty}`, pct: Math.min(100, b.scamPenalty * 3), color: "#ef4444" },
         { label: "Hype & Miracle Claims", val: `-${b.hypePenalty}`, pct: Math.min(100, b.hypePenalty * 3), color: "#fb7185" },
-        { label: "Official Source Bonus", val: `+${b.sourceBonus}`, pct: Math.min(100, b.sourceBonus * 4), color: "#10b981" }
+        { label: "Official / Auth Signal Bonus", val: `+${b.sourceBonus}`, pct: Math.min(100, b.sourceBonus * 4), color: "#10b981" }
       ];
       scoreBreakdown.innerHTML = rows.map(r => `
         <div class="meter-row">
@@ -880,11 +923,9 @@
       const canvas = document.getElementById("cardCanvas");
       const ctx = canvas.getContext("2d");
 
-      // Background
       ctx.fillStyle = "#050807";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Border card
       ctx.fillStyle = "#0d1311";
       ctx.strokeStyle = latestReport.color;
       ctx.lineWidth = 6;
@@ -893,12 +934,10 @@
       ctx.fill();
       ctx.stroke();
 
-      // Header
       ctx.fillStyle = "#34d399";
       ctx.font = "bold 32px Inter, Arial, sans-serif";
       ctx.fillText("🛡️ PulseVerify Verdict Card", 90, 120);
 
-      // Score circle
       ctx.beginPath();
       ctx.arc(170, 270, 82, 0, Math.PI * 2);
       ctx.strokeStyle = latestReport.color;
@@ -913,7 +952,6 @@
       ctx.fillStyle = "#93a39b";
       ctx.fillText("/ 100", 170, 320);
 
-      // Verdict text
       ctx.textAlign = "left";
       ctx.fillStyle = latestReport.color;
       ctx.font = "800 44px Inter, Arial, sans-serif";
@@ -925,7 +963,6 @@
       ctx.fillText(snippet.slice(0, 48), 290, 305);
       if (snippet.length > 48) ctx.fillText(snippet.slice(48), 290, 338);
 
-      // Red flags line
       ctx.fillStyle = "#fcd34d";
       ctx.font = "600 24px Inter, Arial, sans-serif";
       const flagText = latestReport.flags.length
@@ -933,7 +970,6 @@
         : "No major red flags detected";
       ctx.fillText(flagText, 90, 445);
 
-      // Footer
       ctx.fillStyle = "#93a39b";
       ctx.font = "500 22px Inter, Arial, sans-serif";
       ctx.fillText("Pause. Verify. Then Forward.  |  Team Z • OpenVerse '26", 90, 525);
@@ -946,16 +982,16 @@
 
     function saveHistory(report) {
       try {
-        const prev = JSON.parse(localStorage.getItem("pulseverify_v4") || "[]");
+        const prev = JSON.parse(localStorage.getItem("pulseverify_v5") || "[]");
         const next = [report, ...prev.filter(i => i.text !== report.text)].slice(0, 6);
-        localStorage.setItem("pulseverify_v4", JSON.stringify(next));
+        localStorage.setItem("pulseverify_v5", JSON.stringify(next));
         renderHistory();
       } catch (e) {}
     }
 
     function renderHistory() {
       let items = [];
-      try { items = JSON.parse(localStorage.getItem("pulseverify_v4") || "[]"); } catch (e) {}
+      try { items = JSON.parse(localStorage.getItem("pulseverify_v5") || "[]"); } catch (e) {}
       if (!items.length) {
         historyList.innerHTML = `<p class="muted">No checks yet. Click a sample above or paste any message to test.</p>`;
         return;
@@ -970,7 +1006,7 @@
 
     function loadFromHistory(index) {
       try {
-        const items = JSON.parse(localStorage.getItem("pulseverify_v4") || "[]");
+        const items = JSON.parse(localStorage.getItem("pulseverify_v5") || "[]");
         if (items[index]) {
           inputEl.value = items[index].text;
           charCount.textContent = `${inputEl.value.length} characters`;
@@ -980,7 +1016,7 @@
     }
 
     function clearHistory() {
-      try { localStorage.removeItem("pulseverify_v4"); } catch (e) {}
+      try { localStorage.removeItem("pulseverify_v5"); } catch (e) {}
       renderHistory();
     }
 

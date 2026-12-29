@@ -22,15 +22,14 @@ Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline to
 
 🛠️ Built With
 HTML5 & Canvas API (for Verdict PNG export)
-
 CSS3 (responsive dark-glass UI, SVG trust gauges)
-
 Vanilla JavaScript (regex-based scoring engine, i18n, localStorage)
 
 ## Presentation Deck
-
 A 10-slide **OpenVerse '26 Round 2** deck matching the Midnight Obsidian theme is available above (with clickable links on the closing slide).
 
 ## Run Locally
-
 Open `index.html` in any modern browser—no build step, server, or external dependencies required.
+
+⚠️ Disclaimer
+PulseVerify uses client-side heuristic and pattern-based analysis to help users spot common misinformation and scam cues quickly. Always double-check critical announcements (exam schedules, banking alerts, health advice) against official .gov.in portals or verified primary sources.

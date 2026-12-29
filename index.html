@@ -427,6 +427,32 @@
     }
 
     .input-header label { font-weight: 700; font-size: 0.98rem; }
+
+    .input-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-select {
+      background: rgba(4, 7, 6, 0.9);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+    }
+
     .char-count { font-size: 0.78rem; color: var(--muted); }
 
     textarea {
@@ -727,28 +753,28 @@
         <span>PulseVerify</span>
       </div>
       <div class="nav-links">
-        <a href="#checker">Checker</a>
-        <a href="#historyCard">History</a>
-        <a href="#checker" class="nav-cta">Launch App</a>
+        <a href="#checker" id="navChecker">Checker</a>
+        <a href="#historyCard" id="navHistory">History</a>
+        <a href="#checker" class="nav-cta" id="navLaunch">Launch App</a>
       </div>
     </nav>
 
     <section class="hero-grid">
       <div class="hero-left">
-        <div class="hero-badge">⚡ Don't get fooled by viral forwards</div>
-        <h1>Catch Rumors <br><span class="gradient-text">Before They Spread.</span></h1>
-        <p>Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline. Get an instant Trust Score, claim breakdown, and red-flag radar in seconds.</p>
+        <div class="hero-badge" id="heroBadge">⚡ Don't get fooled by viral forwards</div>
+        <h1 id="heroHeading">Catch Rumors <br><span class="gradient-text">Before They Spread.</span></h1>
+        <p id="heroSubtext">Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline. Get an instant Trust Score, claim breakdown, and red-flag radar in seconds.</p>
 
         <div class="hero-ctas">
-          <button type="button" class="btn-primary" onclick="scrollToChecker()">Verify Right Now ⚡</button>
-          <button type="button" class="btn-ghost" onclick="loadSample('exam')">Try Sample</button>
+          <button type="button" class="btn-primary" id="heroVerifyBtn" onclick="scrollToChecker()">Verify Right Now ⚡</button>
+          <button type="button" class="btn-ghost" id="heroSampleBtn" onclick="loadSample('exam')">Try Sample</button>
         </div>
 
         <div class="hero-chips">
-          <button type="button" class="chip" onclick="loadSample('exam')">Fake Exam Notice</button>
-          <button type="button" class="chip" onclick="loadSample('scam')">Bank Scam Forward</button>
-          <button type="button" class="chip" onclick="loadSample('health')">Health Hoax</button>
-          <button type="button" class="chip" onclick="loadSample('otp')">OTP SMS Check</button>
+          <button type="button" class="chip" id="chipExam" onclick="loadSample('exam')">Fake Exam Notice</button>
+          <button type="button" class="chip" id="chipScam" onclick="loadSample('scam')">Bank Scam Forward</button>
+          <button type="button" class="chip" id="chipHealth" onclick="loadSample('health')">Health Hoax</button>
+          <button type="button" class="chip" id="chipOtp" onclick="loadSample('otp')">OTP SMS Check</button>
         </div>
       </div>
 
@@ -765,7 +791,7 @@
           </svg>
           <div class="arc-text">
             <div class="arc-score" id="previewScore">-- <span>/ 100</span></div>
-            <div class="arc-label">Trust Score</div>
+            <div class="arc-label" id="previewScoreLabel">Trust Score</div>
           </div>
         </div>
 
@@ -780,7 +806,7 @@
         </div>
 
         <div class="mini-box">
-          <div class="mini-box-title">Why This Score?</div>
+          <div class="mini-box-title" id="miniBoxTitle">Why This Score?</div>
           <div class="mini-bar-row">
             <span id="pBar1Label">Forward Pressure: Waiting</span>
             <div class="mini-track"><div class="mini-fill" id="pBar1Fill" style="width:0%;background:#475569;"></div></div>
@@ -803,21 +829,28 @@
 
     <section id="checker" class="card">
       <div class="input-header">
-        <label for="messageInput">Paste a message or headline to verify</label>
-        <span class="char-count" id="charCount">0 characters</span>
+        <label for="messageInput" id="inputLabel">Paste a message or headline to verify</label>
+        <div class="input-meta">
+          <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+          </select>
+          <span class="char-count" id="charCount">0 characters</span>
+        </div>
       </div>
       <textarea id="messageInput" rows="5" placeholder="Paste WhatsApp forward, exam notice, bank text, or news headline here..."></textarea>
 
       <div class="actions">
-        <button type="button" class="btn-primary" onclick="runAnalysis()">⚡ Verify Right Now</button>
-        <button type="button" class="btn-secondary" onclick="loadSample('verified')">Try Official Advisory</button>
-        <button type="button" class="btn-secondary" onclick="clearInput()">Clear</button>
+        <button type="button" class="btn-primary" id="verifyBtn" onclick="runAnalysis()">⚡ Verify Right Now</button>
+        <button type="button" class="btn-secondary" id="officialBtn" onclick="loadSample('verified')">Try Official Advisory</button>
+        <button type="button" class="btn-secondary" id="clearBtn" onclick="clearInput()">Clear</button>
       </div>
     </section>
 
     <section id="loadingSection" class="card loading-card hidden">
       <div class="spinner"></div>
-      <p>Scanning claims, highlighting triggers, and calculating score...</p>
+      <p id="loadingText">Scanning claims, highlighting triggers, and calculating score...</p>
     </section>
 
     <section id="resultsSection" class="hidden fade-in">
@@ -839,29 +872,29 @@
         </div>
         <div class="result-actions">
           <button type="button" id="copyBtn" class="btn-secondary" onclick="copySummary()">📋 Copy Reply</button>
-          <button type="button" class="btn-primary" style="padding:11px 16px;font-size:0.88rem;" onclick="downloadCard()">⬇️ Download Verdict PNG</button>
+          <button type="button" id="downloadBtn" class="btn-primary" style="padding:11px 16px;font-size:0.88rem;" onclick="downloadCard()">⬇️ Download Verdict PNG</button>
         </div>
       </div>
 
       <div class="grid-two">
         <div class="card">
-          <div class="panel-title">🔍 Highlighted Message</div>
+          <div class="panel-title" id="highlightTitle">🔍 Highlighted Message</div>
           <div id="highlightedMessage" class="highlight-box"></div>
           <div id="actionTip" class="action-tip"></div>
         </div>
         <div class="card">
-          <div class="panel-title">📊 Why This Score?</div>
+          <div class="panel-title" id="breakdownTitle">📊 Why This Score?</div>
           <div id="scoreBreakdown"></div>
         </div>
       </div>
 
       <div class="grid-two">
         <div class="card">
-          <div class="panel-title">🧾 Claim-by-Claim Breakdown</div>
+          <div class="panel-title" id="claimsTitle">🧾 Claim-by-Claim Breakdown</div>
           <div id="claimsList" class="stack"></div>
         </div>
         <div class="card">
-          <div class="panel-title">⚠️ Manipulation & Red Flags</div>
+          <div class="panel-title" id="flagsTitle">⚠️ Manipulation & Red Flags</div>
           <div id="flagsList" class="stack"></div>
         </div>
       </div>
@@ -869,15 +902,15 @@
 
     <section id="historyCard" class="card">
       <div class="history-top">
-        <div class="panel-title" style="margin-bottom:0;">🕒 Recent Checks <span class="muted" style="font-weight:400;font-size:0.82rem;">(local browser history)</span></div>
-        <button type="button" class="link-btn" onclick="clearHistory()">Clear history</button>
+        <div class="panel-title" style="margin-bottom:0;">🕒 <span id="historyHeading">Recent Checks</span> <span class="muted" id="historyNote" style="font-weight:400;font-size:0.82rem;">(local browser history)</span></div>
+        <button type="button" class="link-btn" id="clearHistoryBtn" onclick="clearHistory()">Clear history</button>
       </div>
       <div id="historyList" class="stack">
-        <p class="muted">No checks yet. Click a sample above or paste any message to test.</p>
+        <p class="muted" id="emptyHistoryText">No checks yet. Click a sample above or paste any message to test.</p>
       </div>
     </section>
 
-    <footer>
+    <footer id="footerText">
       Built by <strong>Team Z (Sunkara Eshaan Sri Sai)</strong> for OpenVerse '26 • PulseVerify
     </footer>
   </div>
@@ -893,6 +926,249 @@
       verified: "According to the official press release published on the Ministry portal, registration for the annual scholarship scheme remains open until 31 January 2027. Applicants should submit forms only on the official .gov.in website."
     };
 
+    const I18N = {
+      en: {
+        navChecker: "Checker",
+        navHistory: "History",
+        navLaunch: "Launch App",
+        heroBadge: "⚡ Don't get fooled by viral forwards",
+        heroHeading: 'Catch Rumors <br><span class="gradient-text">Before They Spread.</span>',
+        heroSubtext: "Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline. Get an instant Trust Score, claim breakdown, and red-flag radar in seconds.",
+        heroVerifyBtn: "Verify Right Now ⚡",
+        heroSampleBtn: "Try Sample",
+        chipExam: "Fake Exam Notice",
+        chipScam: "Bank Scam Forward",
+        chipHealth: "Health Hoax",
+        chipOtp: "OTP SMS Check",
+        previewStandby: "PulseVerify Radar • Standby",
+        previewFinal: "Final Declaration",
+        previewScoreLabel: "Trust Score",
+        previewReady: "🛡️ Ready to Analyze",
+        previewStatus: "Status",
+        previewFlagsHeading: "Red Flags Detected",
+        previewSafetyHeading: "Safety Check",
+        previewSignalsHeading: "Signals Detected",
+        previewPill1: "Paste any message below",
+        previewPill2: "Or click a sample chip",
+        previewActionStandby: "ⓘ Paste text or click a sample to run live scan",
+        miniBoxTitle: "Why This Score?",
+        waiting: "Waiting",
+        bar1: "Forward Pressure",
+        bar2: "Phishing Signal",
+        bar3: "Source Verification",
+        lvlMax: "Max",
+        lvlModerate: "Moderate",
+        lvlHigh: "High",
+        lvlMedium: "Medium",
+        lvlStrong: "Strong",
+        lvlAuth: "Auth SMS",
+        lvlNone: "None",
+        inputLabel: "Paste a message or headline to verify",
+        placeholder: "Paste WhatsApp forward, exam notice, bank text, or news headline here...",
+        charCount: n => `${n} characters`,
+        verifyBtn: "⚡ Verify Right Now",
+        officialBtn: "Try Official Advisory",
+        clearBtn: "Clear",
+        loadingText: "Scanning claims, highlighting triggers, and calculating score...",
+        copyBtn: "📋 Copy Reply",
+        copiedBtn: "Copied ✓",
+        downloadBtn: "⬇️ Download Verdict PNG",
+        highlightTitle: "🔍 Highlighted Message",
+        breakdownTitle: "📊 Why This Score?",
+        claimsTitle: "🧾 Claim-by-Claim Breakdown",
+        flagsTitle: "⚠️ Manipulation & Red Flags",
+        historyHeading: "Recent Checks",
+        historyNote: "(local browser history)",
+        clearHistoryBtn: "Clear history",
+        emptyHistory: "No checks yet. Click a sample above or paste any message to test.",
+        claimLabel: "Claim",
+        noFlagsTitle: "✅ No major red flags",
+        noFlagsDetail: "No urgent forward pressure, phishing links, or extreme clickbait detected.",
+        otpBadge: "Verification Code (OTP)",
+        otpSummary: "This looks like a legitimate automated OTP or app device-verification SMS.",
+        otpTip: "Security Reminder: NEVER share this code with anyone—not even someone claiming to be bank/app support. Only enter it directly in the official app.",
+        otpAction: "🔒 Action: Keep Private • Never Share OTP",
+        highBadge: "Likely Credible",
+        highSummary: "No major manipulation tactics detected and the message references verifiable cues.",
+        highTip: "What to do: Still verify the URL ends in .gov.in or an official domain before submitting any personal details.",
+        highAction: "✅ Action: Safe to Read • Verify Domain Before Clicking",
+        lowBadge: "High Risk / Likely False",
+        lowSummary: "Multiple rumor or scam patterns detected. Do not click links or forward this message.",
+        lowTip: "What to do: Do NOT forward or share any OTP/link. Reply with the PulseVerify Verdict Card to warn the group.",
+        lowAction: "ⓘ Action: Do Not Forward • Share Warning Card",
+        midBadge: "Needs Verification",
+        midSummary: "Mixed credibility signals found. Double-check an official source before forwarding.",
+        midTip: "What to do: Search the exact headline + 'official notice' or check a trusted news source before sharing.",
+        midAction: "ⓘ Action: Double-Check Source Before Sharing",
+        meter1: "Urgency & Forward Pressure",
+        meter2: "Scam / Phishing Risk",
+        meter3: "Hype & Miracle Claims",
+        meter4: "Official / Auth Signal Bonus",
+        redFlagsNone: "None",
+        redFlagsPrefix: "Red flags: "
+      },
+      hi: {
+        navChecker: "जांच",
+        navHistory: "इतिहास",
+        navLaunch: "ऐप खोलें",
+        heroBadge: "⚡ वायरल फ़ॉरवर्ड के झांसे में न आएं",
+        heroHeading: 'अफ़वाहों को पकड़ें <br><span class="gradient-text">फैलने से पहले।</span>',
+        heroSubtext: "कोई भी WhatsApp फ़ॉरवर्ड, परीक्षा अलर्ट, बैंक SMS या OTP संदेश पेस्ट करें। तुरंत ट्रस्ट स्कोर, दावों की जांच और रेड-फ़्लैग रडार पाएं।",
+        heroVerifyBtn: "अभी जांचें ⚡",
+        heroSampleBtn: "सैंपल आज़माएं",
+        chipExam: "फ़र्जी परीक्षा नोटिस",
+        chipScam: "बैंक स्कैम फ़ॉरवर्ड",
+        chipHealth: "स्वास्थ्य अफ़वाह",
+        chipOtp: "OTP SMS जांच",
+        previewStandby: "PulseVerify रडार • तैयार",
+        previewFinal: "अंतिम निष्कर्ष",
+        previewScoreLabel: "ट्रस्ट स्कोर",
+        previewReady: "🛡️ जांच के लिए तैयार",
+        previewStatus: "स्थिति",
+        previewFlagsHeading: "ख़तरे के संकेत",
+        previewSafetyHeading: "सुरक्षा जांच",
+        previewSignalsHeading: "मिले संकेत",
+        previewPill1: "नीचे संदेश पेस्ट करें",
+        previewPill2: "या सैंपल चुनें",
+        previewActionStandby: "ⓘ लाइव जांच के लिए टेक्स्ट पेस्ट करें या सैंपल चुनें",
+        miniBoxTitle: "यह स्कोर क्यों?",
+        waiting: "प्रतीक्षा",
+        bar1: "फ़ॉरवर्ड दबाव",
+        bar2: "फ़िशिंग संकेत",
+        bar3: "स्रोत सत्यापन",
+        lvlMax: "अधिकतम",
+        lvlModerate: "मध्यम",
+        lvlHigh: "उच्च",
+        lvlMedium: "मध्यम",
+        lvlStrong: "मजबूत",
+        lvlAuth: "ऑथ SMS",
+        lvlNone: "कोई नहीं",
+        inputLabel: "जांचने के लिए संदेश या हेडलाइन पेस्ट करें",
+        placeholder: "WhatsApp फ़ॉरवर्ड, परीक्षा नोटिस, बैंक SMS या हेडलाइन यहां पेस्ट करें...",
+        charCount: n => `${n} अक्षर`,
+        verifyBtn: "⚡ अभी जांचें",
+        officialBtn: "आधिकारिक सलाह आज़माएं",
+        clearBtn: "साफ़ करें",
+        loadingText: "दावों की जांच, संदिग्ध शब्द और स्कोर तैयार हो रहा है...",
+        copyBtn: "📋 जवाब कॉपी करें",
+        copiedBtn: "कॉपी हो गया ✓",
+        downloadBtn: "⬇️ वर्डिक्ट PNG डाउनलोड करें",
+        highlightTitle: "🔍 हाइलाइट किया गया संदेश",
+        breakdownTitle: "📊 यह स्कोर क्यों?",
+        claimsTitle: "🧾 दावा-दर-दावा जांच",
+        flagsTitle: "⚠️ हेरफेर और रेड फ़्लैग",
+        historyHeading: "हाल की जांच",
+        historyNote: "(ब्राउज़र हिस्ट्री)",
+        clearHistoryBtn: "इतिहास मिटाएं",
+        emptyHistory: "अभी कोई जांच नहीं हुई है। ऊपर सैंपल चुनें या संदेश पेस्ट करें।",
+        claimLabel: "दावा",
+        noFlagsTitle: "✅ कोई बड़ा ख़तरा नहीं",
+        noFlagsDetail: "कोई फ़ॉरवर्ड दबाव, फ़िशिंग लिंक या क्लिकबेट नहीं मिला।",
+        otpBadge: "सत्यापन कोड (OTP)",
+        otpSummary: "यह एक सामान्य ऑटोमेटेड OTP या ऐप वेरिफिकेशन SMS लगता है।",
+        otpTip: "सुरक्षा ध्यान दें: यह कोड किसी के साथ साझा न करें—बैंक या सपोर्ट बनकर बात करने वालों को भी नहीं।",
+        otpAction: "🔒 सुझाव: गोपनीय रखें • OTP साझा न करें",
+        highBadge: "संभवतः विश्वसनीय",
+        highSummary: "कोई बड़ा हेरफेर नहीं मिला और संदेश में सत्यापन योग्य संकेत हैं।",
+        highTip: "सुझाव: किसी भी लिंक पर विवरण भरने से पहले .gov.in या आधिकारिक डोमेन ज़रूर जांचें।",
+        highAction: "✅ सुझाव: पढ़ने योग्य • क्लिक से पहले डोमेन जांचें",
+        lowBadge: "उच्च जोखिम / संभवतः फ़र्जी",
+        lowSummary: "अफ़वाह या स्कैम के कई संकेत मिले हैं। लिंक न खोलें और फ़ॉरवर्ड न करें।",
+        lowTip: "सुझाव: फ़ॉरवर्ड या OTP साझा न करें। ग्रुप को चेतावनी देने के लिए वर्डिक्ट कार्ड भेजें।",
+        lowAction: "ⓘ सुझाव: फ़ॉरवर्ड न करें • चेतावनी कार्ड भेजें",
+        midBadge: "सत्यापन आवश्यक",
+        midSummary: "मिश्रित संकेत मिले हैं। आगे भेजने से पहले आधिकारिक स्रोत जांचें।",
+        midTip: "सुझाव: हेडलाइन + 'official notice' खोजें या भरोसेमंद स्रोत से पुष्टि करें।",
+        midAction: "ⓘ सुझाव: भेजने से पहले स्रोत जांचें",
+        meter1: "तात्कालिकता और फ़ॉरवर्ड दबाव",
+        meter2: "स्कैम / फ़िशिंग जोखिम",
+        meter3: "अतिशयोक्ति और चमत्कारी दावे",
+        meter4: "आधिकारिक / ऑथ बोनस",
+        redFlagsNone: "कोई नहीं",
+        redFlagsPrefix: "रेड फ़्लैग: "
+      },
+      te: {
+        navChecker: "తనిఖీ",
+        navHistory: "చరిత్ర",
+        navLaunch: "యాప్ తెరవండి",
+        heroBadge: "⚡ వైరల్ ఫార్వర్డ్‌లతో మోసపోకండి",
+        heroHeading: 'వ్యాపించే ముందే <br><span class="gradient-text">పుకార్లను పట్టండి.</span>',
+        heroSubtext: "WhatsApp ఫార్వర్డ్, పరీక్ష నోటీసు, బ్యాంక్ SMS లేదా OTP సందేశాన్ని పేస్ట్ చేయండి. తక్షణ ట్రస్ట్ స్కోర్ మరియు రెడ్-ఫ్లాగ్ వివరాలు పొందండి.",
+        heroVerifyBtn: "ఇప్పుడే తనిఖీ చేయండి ⚡",
+        heroSampleBtn: "నమూనా చూడండి",
+        chipExam: "నకిలీ పరీక్ష నోటీసు",
+        chipScam: "బ్యాంక్ స్కామ్ ఫార్వర్డ్",
+        chipHealth: "ఆరోగ్య పుకారు",
+        chipOtp: "OTP SMS తనిఖీ",
+        previewStandby: "PulseVerify రాడార్ • సిద్ధం",
+        previewFinal: "తుది నిర్ధారణ",
+        previewScoreLabel: "ట్రస్ట్ స్కోర్",
+        previewReady: "🛡️ తనిఖీకి సిద్ధం",
+        previewStatus: "స్థితి",
+        previewFlagsHeading: "ప్రమాద సంకేతాలు",
+        previewSafetyHeading: "భద్రతా తనిఖీ",
+        previewSignalsHeading: "కనిపించిన సంకేతాలు",
+        previewPill1: "క్రింద సందేశం పేస్ట్ చేయండి",
+        previewPill2: "లేదా నమూనా ఎంచుకోండి",
+        previewActionStandby: "ⓘ లైవ్ స్కాన్ కోసం టెక్స్ట్ పేస్ట్ చేయండి లేదా నమూనా ఎంచుకోండి",
+        miniBoxTitle: "ఈ స్కోర్ ఎందుకు?",
+        waiting: "వేచి ఉంది",
+        bar1: "ఫార్వర్డ్ ఒత్తిడి",
+        bar2: "ఫిషింగ్ సంకేతం",
+        bar3: "మూల ధృవీకరణ",
+        lvlMax: "గరిష్టం",
+        lvlModerate: "మధ్యస్థం",
+        lvlHigh: "అధికం",
+        lvlMedium: "మధ్యస్థం",
+        lvlStrong: "బలంగా",
+        lvlAuth: "ఆథ్ SMS",
+        lvlNone: "లేదు",
+        inputLabel: "తనిఖీ చేయడానికి సందేశం లేదా హెడ్‌లైన్ పేస్ట్ చేయండి",
+        placeholder: "WhatsApp ఫార్వర్డ్, పరీక్ష నోటీసు, బ్యాంక్ SMS లేదా హెడ్‌లైన్ పేస్ట్ చేయండి...",
+        charCount: n => `${n} అక్షరాలు`,
+        verifyBtn: "⚡ ఇప్పుడే తనిఖీ చేయండి",
+        officialBtn: "అధికారిక సలహా చూడండి",
+        clearBtn: "క్లియర్",
+        loadingText: "దావాలు, ప్రమాద పదాలు మరియు స్కోర్ పరిశీలిస్తోంది...",
+        copyBtn: "📋 సమాధానం కాపీ చేయండి",
+        copiedBtn: "కాపీ అయింది ✓",
+        downloadBtn: "⬇️ వర్డిక్ట్ PNG డౌన్‌లోడ్",
+        highlightTitle: "🔍 హైలైట్ చేసిన సందేశం",
+        breakdownTitle: "📊 ఈ స్కోర్ ఎందుకు?",
+        claimsTitle: "🧾 ప్రతి దావా విశ్లేషణ",
+        flagsTitle: "⚠️ తారుమారు & రెడ్ ఫ్లాగ్స్",
+        historyHeading: "ఇటీవలి తనిఖీలు",
+        historyNote: "(బ్రౌజర్ చరిత్ర)",
+        clearHistoryBtn: "చరిత్ర తొలగించండి",
+        emptyHistory: "ఇంకా తనిఖీలు లేవు. పైన నమూనా ఎంచుకోండి లేదా సందేశం పేస్ట్ చేయండి.",
+        claimLabel: "దావా",
+        noFlagsTitle: "✅ పెద్ద ప్రమాద సంకేతాలు లేవు",
+        noFlagsDetail: "ఫార్వర్డ్ ఒత్తిడి, ఫిషింగ్ లింక్‌లు లేదా క్లిక్‌బైట్ కనిపించలేదు.",
+        otpBadge: "ధృవీకరణ కోడ్ (OTP)",
+        otpSummary: "ఇది సాధారణ ఆటోమేటెడ్ OTP లేదా యాప్ వెరిఫికేషన్ SMS లా ఉంది.",
+        otpTip: "భద్రతా సూచన: ఈ కోడ్‌ను ఎవరితోనూ పంచుకోవద్దు—బ్యాంక్ లేదా సపోర్ట్ అని చెప్పేవారికి కూడా ఇవ్వవద్దు.",
+        otpAction: "🔒 సూచన: రహస్యంగా ఉంచండి • OTP పంచుకోవద్దు",
+        highBadge: "నమ్మదగినది కావచ్చు",
+        highSummary: "పెద్ద తారుమారు సంకేతాలు లేవు మరియు ధృవీకరించదగిన సూచనలు ఉన్నాయి.",
+        highTip: "ఏమి చేయాలి: వివరాలు నమోదు చేసే ముందు .gov.in లేదా అధికారిక డొమైన్ అని నిర్ధారించుకోండి.",
+        highAction: "✅ సూచన: చదవవచ్చు • క్లిక్ చేసే ముందు డొమైన్ తనిఖీ చేయండి",
+        lowBadge: "అధిక ప్రమాదం / తప్పుడు కావచ్చు",
+        lowSummary: "పుకారు లేదా స్కామ్ నమూనాలు కనిపించాయి. లింక్‌లు తాకవద్దు, ఫార్వర్డ్ చేయవద్దు.",
+        lowTip: "ఏమి చేయాలి: ఫార్వర్డ్ చేయవద్దు లేదా OTP పంచుకోవద్దు. గ్రూప్‌ను హెచ్చరించడానికి వర్డిక్ట్ కార్డ్ పంపండి.",
+        lowAction: "ⓘ సూచన: ఫార్వర్డ్ చేయవద్దు • హెచ్చరిక కార్డ్ పంపండి",
+        midBadge: "ధృవీకరణ అవసరం",
+        midSummary: "మిశ్రమ సంకేతాలు కనిపించాయి. ఫార్వర్డ్ చేసే ముందు అధికారిక మూలాన్ని తనిఖీ చేయండి.",
+        midTip: "ఏమి చేయాలి: హెడ్‌లైన్ + 'official notice' శోధించండి లేదా నమ్మదగిన మూలంతో నిర్ధారించండి.",
+        midAction: "ⓘ సూచన: పంపే ముందు మూలం తనిఖీ చేయండి",
+        meter1: "అత్యవసరత & ఫార్వర్డ్ ఒత్తిడి",
+        meter2: "స్కామ్ / ఫిషింగ్ ప్రమాదం",
+        meter3: "అతిశయోక్తి & అద్భుత దావాలు",
+        meter4: "అధికారిక / ఆథ్ బోనస్",
+        redFlagsNone: "ఏదీ లేదు",
+        redFlagsPrefix: "రెడ్ ఫ్లాగ్స్: "
+      }
+    };
+
     const RED_FLAGS = [
       { pattern: /\b(urgent|breaking|immediately|right now|within \d+ hours?|alert)\b/gi, label: "Artificial Urgency", group: "urgency", penalty: 18, detail: "Tries to rush you into acting or forwarding before you stop to think." },
       { pattern: /\b(share to \d+|forward fast|before (it|this) gets deleted|share with family|forward this)\b/gi, label: "Viral Forward Pressure", group: "urgency", penalty: 16, detail: "Classic chain-message tactic used to spread rumors quickly." },
@@ -904,6 +1180,7 @@
     const GOOD_CUE_REGEX = /\b(official|press release|ministry|\.gov\.in|portal|according to)\b/gi;
     const OTP_REGEX = /(<#>|\b(verification code|one[- ]time password|login code|fampayppi|otp is|is your .* code)\b|சரிபார்ப்புக் குறியீடு)/i;
 
+    const langSelect = document.getElementById("langSelect");
     const inputEl = document.getElementById("messageInput");
     const charCount = document.getElementById("charCount");
     const loadingEl = document.getElementById("loadingSection");
@@ -937,7 +1214,58 @@
     const pBar3Fill = document.getElementById("pBar3Fill");
     const previewAction = document.getElementById("previewAction");
 
+    let currentLang = "en";
     let latestReport = null;
+
+    function t() {
+      return I18N[currentLang] || I18N.en;
+    }
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      document.documentElement.lang = currentLang;
+      if (langSelect && langSelect.value !== currentLang) langSelect.value = currentLang;
+      try { localStorage.setItem("pulseverify_lang", currentLang); } catch (e) {}
+
+      const d = t();
+      document.getElementById("navChecker").textContent = d.navChecker;
+      document.getElementById("navHistory").textContent = d.navHistory;
+      document.getElementById("navLaunch").textContent = d.navLaunch;
+      document.getElementById("heroBadge").textContent = d.heroBadge;
+      document.getElementById("heroHeading").innerHTML = d.heroHeading;
+      document.getElementById("heroSubtext").textContent = d.heroSubtext;
+      document.getElementById("heroVerifyBtn").textContent = d.heroVerifyBtn;
+      document.getElementById("heroSampleBtn").textContent = d.heroSampleBtn;
+      document.getElementById("chipExam").textContent = d.chipExam;
+      document.getElementById("chipScam").textContent = d.chipScam;
+      document.getElementById("chipHealth").textContent = d.chipHealth;
+      document.getElementById("chipOtp").textContent = d.chipOtp;
+      document.getElementById("previewScoreLabel").textContent = d.previewScoreLabel;
+      document.getElementById("miniBoxTitle").textContent = d.miniBoxTitle;
+      document.getElementById("inputLabel").textContent = d.inputLabel;
+      inputEl.placeholder = d.placeholder;
+      charCount.textContent = d.charCount(inputEl.value.length);
+      document.getElementById("verifyBtn").textContent = d.verifyBtn;
+      document.getElementById("officialBtn").textContent = d.officialBtn;
+      document.getElementById("clearBtn").textContent = d.clearBtn;
+      document.getElementById("loadingText").textContent = d.loadingText;
+      if (copyBtn.dataset.copied !== "1") copyBtn.textContent = d.copyBtn;
+      document.getElementById("downloadBtn").textContent = d.downloadBtn;
+      document.getElementById("highlightTitle").textContent = d.highlightTitle;
+      document.getElementById("breakdownTitle").textContent = d.breakdownTitle;
+      document.getElementById("claimsTitle").textContent = d.claimsTitle;
+      document.getElementById("flagsTitle").textContent = d.flagsTitle;
+      document.getElementById("historyHeading").textContent = d.historyHeading;
+      document.getElementById("historyNote").textContent = d.historyNote;
+      document.getElementById("clearHistoryBtn").textContent = d.clearHistoryBtn;
+
+      if (latestReport) {
+        renderReport(analyze(latestReport.text));
+      } else {
+        resetPreviewCard();
+      }
+      renderHistory();
+    }
 
     function scrollToChecker() {
       document.getElementById("checker").scrollIntoView({ behavior: "smooth" });
@@ -945,11 +1273,12 @@
     }
 
     inputEl.addEventListener("input", () => {
-      charCount.textContent = `${inputEl.value.length} characters`;
+      charCount.textContent = t().charCount(inputEl.value.length);
     });
 
     function resetPreviewCard() {
-      previewTitle.textContent = "PulseVerify Radar • Standby";
+      const d = t();
+      previewTitle.textContent = d.previewStandby;
       previewDot.style.background = "#10b981";
       previewDot.style.boxShadow = "0 0 10px #10b981";
       previewCard.style.borderColor = "rgba(148, 163, 184, 0.18)";
@@ -958,16 +1287,16 @@
       previewScore.style.color = "#34d399";
       previewScore.innerHTML = `-- <span>/ 100</span>`;
       previewBadge.className = "badge badge-green";
-      previewBadge.textContent = "🛡️ Ready to Analyze";
-      previewFlagsHeading.textContent = "Status";
-      previewFlags.innerHTML = `<span class="flag-pill flag-pill-good">Paste any message below</span><span class="flag-pill flag-pill-cyan">Or click a sample chip</span>`;
-      pBar1Label.textContent = "Forward Pressure: Waiting";
+      previewBadge.textContent = d.previewReady;
+      previewFlagsHeading.textContent = d.previewStatus;
+      previewFlags.innerHTML = `<span class="flag-pill flag-pill-good">${escapeHtml(d.previewPill1)}</span><span class="flag-pill flag-pill-cyan">${escapeHtml(d.previewPill2)}</span>`;
+      pBar1Label.textContent = `${d.bar1}: ${d.waiting}`;
       pBar1Fill.style.width = "0%";
-      pBar2Label.textContent = "Phishing Signal: Waiting";
+      pBar2Label.textContent = `${d.bar2}: ${d.waiting}`;
       pBar2Fill.style.width = "0%";
-      pBar3Label.textContent = "Source Verification: Waiting";
+      pBar3Label.textContent = `${d.bar3}: ${d.waiting}`;
       pBar3Fill.style.width = "0%";
-      previewAction.textContent = "ⓘ Paste text or click a sample to run live scan";
+      previewAction.textContent = d.previewActionStandby;
       previewAction.style.color = "#6ee7b7";
       previewAction.style.background = "rgba(16,185,129,0.12)";
       previewAction.style.borderColor = "rgba(52,211,153,0.35)";
@@ -975,13 +1304,14 @@
 
     function loadSample(key) {
       inputEl.value = SAMPLES[key];
-      charCount.textContent = `${inputEl.value.length} characters`;
+      charCount.textContent = t().charCount(inputEl.value.length);
       runAnalysis(true);
     }
 
     function clearInput() {
       inputEl.value = "";
-      charCount.textContent = "0 characters";
+      charCount.textContent = t().charCount(0);
+      latestReport = null;
       resultsEl.classList.add("hidden");
       resetPreviewCard();
     }
@@ -993,14 +1323,21 @@
     }
 
     function highlightText(rawText) {
-      let safe = escapeHtml(rawText);
-      const redTerms = /\b(urgent|breaking|immediately|right now|within \d+ hours?|alert|share to \d+|forward fast|before it gets deleted|before this gets deleted|share with family|forward this|bit\.ly|tinyurl|free-kyc|otp|password|click here|bank account|100%|guaranteed|everyone will|officially cancelled|cashback|miracle|doctors don't want)\b|!{2,}/gi;
-      const goodTerms = /\b(official|press release|ministry|\.gov\.in|portal|according to)\b/gi;
-      const otpTerms = /(<#>|\b(verification code|one[- ]time password|login code|fampayppi)\b|சரிபார்ப்புக் குறியீடு)/gi;
-      safe = safe.replace(otpTerms, m => `<span class="hl-otp">${m}</span>`);
-      safe = safe.replace(goodTerms, m => `<span class="hl-good">${m}</span>`);
-      safe = safe.replace(redTerms, m => `<span class="hl-flag">${m}</span>`);
-      return safe;
+      const rx = /(<#>|\b(?:official|press release|ministry|\.gov\.in|portal|according to|verification code|one[- ]time password|login code|fampayppi|urgent|breaking|immediately|right now|within \d+ hours?|alert|share to \d+|forward fast|before (?:it|this) gets deleted|share with family|forward this|bit\.ly|tinyurl|free-kyc|otp|password|click here|bank account|100%|guaranteed|everyone will|officially cancelled|cashback|miracle|doctors don't want)\b|!{2,})/gi;
+      let out = "", last = 0, m;
+      while ((m = rx.exec(rawText)) !== null) {
+        out += escapeHtml(rawText.slice(last, m.index));
+        const tok = m[0];
+        if (/^(<#>|verification code|one[- ]time password|login code|fampayppi)$/i.test(tok)) {
+          out += `<span class="hl-otp">${escapeHtml(tok)}</span>`;
+        } else if (/^(official|press release|ministry|\.gov\.in|portal|according to)$/i.test(tok)) {
+          out += `<span class="hl-good">${escapeHtml(tok)}</span>`;
+        } else {
+          out += `<span class="hl-flag">${escapeHtml(tok)}</span>`;
+        }
+        last = m.index + tok.length;
+      }
+      return out + escapeHtml(rawText.slice(last));
     }
 
     function extractClaims(text, isOtpOnly) {
@@ -1029,6 +1366,7 @@
     }
 
     function analyze(text) {
+      const d = t();
       const flags = RED_FLAGS.filter(r => {
         r.pattern.lastIndex = 0;
         return r.pattern.test(text);
@@ -1044,12 +1382,12 @@
           text,
           score: 85,
           isOtpOnly: true,
-          verdict: "Verification Code (OTP)",
+          verdict: d.otpBadge,
           badgeCls: "badge-cyan",
           color: "#06b6d4",
-          summary: "This looks like a legitimate automated OTP or app device-verification SMS.",
-          tip: "Security Reminder: NEVER share this code with anyone—not even someone claiming to be bank/app support. Only enter it directly in the official app.",
-          previewActionText: "🔒 Action: Keep Private • Never Share OTP",
+          summary: d.otpSummary,
+          tip: d.otpTip,
+          previewActionText: d.otpAction,
           flags: [],
           claims,
           breakdown: { urgencyPenalty: 0, scamPenalty: 0, hypePenalty: 0, sourceBonus: 13 }
@@ -1071,27 +1409,27 @@
       if (/bank scam/i.test(text) && text.length < 30) score = 22;
       score = Math.max(8, Math.min(95, score));
 
-      let verdict = "Needs Verification";
+      let verdict = d.midBadge;
       let badgeCls = "badge-yellow";
       let color = "#f59e0b";
-      let summary = "Mixed credibility signals found. Double-check an official source before forwarding.";
-      let tip = "What to do: Search the exact headline + 'official notice' or check a trusted news source before sharing.";
-      let previewActionText = "ⓘ Action: Double-Check Source Before Sharing";
+      let summary = d.midSummary;
+      let tip = d.midTip;
+      let previewActionText = d.midAction;
 
       if (score >= 75) {
-        verdict = "Likely Credible";
+        verdict = d.highBadge;
         badgeCls = "badge-green";
         color = "#10b981";
-        summary = "No major manipulation tactics detected and the message references verifiable cues.";
-        tip = "What to do: Still verify the URL ends in .gov.in or an official domain before submitting any personal details.";
-        previewActionText = "✅ Action: Safe to Read • Verify Domain Before Clicking";
+        summary = d.highSummary;
+        tip = d.highTip;
+        previewActionText = d.highAction;
       } else if (score <= 40) {
-        verdict = "High Risk / Likely False";
+        verdict = d.lowBadge;
         badgeCls = "badge-red";
         color = "#ef4444";
-        summary = "Multiple rumor or scam patterns detected. Do not click links or forward this message.";
-        tip = "What to do: Do NOT forward or share any OTP/link. Reply with the PulseVerify Verdict Card to warn the group.";
-        previewActionText = "ⓘ Action: Do Not Forward • Share Warning Card";
+        summary = d.lowSummary;
+        tip = d.lowTip;
+        previewActionText = d.lowAction;
       }
 
       return {
@@ -1111,7 +1449,8 @@
     }
 
     function updatePreviewCard(report) {
-      previewTitle.textContent = "Final Declaration";
+      const d = t();
+      previewTitle.textContent = d.previewFinal;
       previewDot.style.background = report.color;
       previewDot.style.boxShadow = `0 0 10px ${report.color}`;
       previewCard.style.borderColor = `${report.color}55`;
@@ -1127,30 +1466,30 @@
       previewBadge.textContent = report.score <= 40 ? `⚠ ${report.verdict}` : report.isOtpOnly ? `🔑 ${report.verdict}` : report.score >= 75 ? `✅ ${report.verdict}` : `ⓘ ${report.verdict}`;
 
       if (report.isOtpOnly) {
-        previewFlagsHeading.textContent = "Safety Check";
+        previewFlagsHeading.textContent = d.previewSafetyHeading;
         previewFlags.innerHTML = `<span class="flag-pill flag-pill-cyan">🔑 One-Time Code Detected</span><span class="flag-pill flag-pill-good">✅ No Scam Links</span>`;
       } else if (report.flags.length) {
-        previewFlagsHeading.textContent = "Red Flags Detected";
-        previewFlags.innerHTML = report.flags.slice(0, 4).map(f => `<span class="flag-pill">🚩 ${f.label}</span>`).join("");
+        previewFlagsHeading.textContent = d.previewFlagsHeading;
+        previewFlags.innerHTML = report.flags.slice(0, 4).map(f => `<span class="flag-pill">🚩 ${escapeHtml(f.label)}</span>`).join("");
       } else {
-        previewFlagsHeading.textContent = "Signals Detected";
+        previewFlagsHeading.textContent = d.previewSignalsHeading;
         previewFlags.innerHTML = `<span class="flag-pill flag-pill-good">✅ No Major Red Flags</span><span class="flag-pill flag-pill-good">🛡️ Clean Language</span>`;
       }
 
       const b = report.breakdown;
-      const fwdLevel = b.urgencyPenalty >= 30 ? "Max" : b.urgencyPenalty > 0 ? "Moderate" : "None";
-      const scamLevel = b.scamPenalty >= 20 ? "High" : b.scamPenalty > 0 ? "Medium" : "None";
-      const srcLevel = b.sourceBonus >= 18 ? "Strong" : b.sourceBonus > 0 ? "Auth SMS" : "None";
+      const fwdLevel = b.urgencyPenalty >= 30 ? d.lvlMax : b.urgencyPenalty > 0 ? d.lvlModerate : d.lvlNone;
+      const scamLevel = b.scamPenalty >= 20 ? d.lvlHigh : b.scamPenalty > 0 ? d.lvlMedium : d.lvlNone;
+      const srcLevel = b.sourceBonus >= 18 ? d.lvlStrong : b.sourceBonus > 0 ? d.lvlAuth : d.lvlNone;
 
-      pBar1Label.textContent = `Forward Pressure: ${fwdLevel}`;
+      pBar1Label.textContent = `${d.bar1}: ${fwdLevel}`;
       pBar1Fill.style.width = `${Math.max(6, Math.min(100, b.urgencyPenalty * 2.8))}%`;
       pBar1Fill.style.background = b.urgencyPenalty > 0 ? "linear-gradient(90deg,#10b981,#f59e0b,#ef4444)" : "#475569";
 
-      pBar2Label.textContent = `Phishing Signal: ${scamLevel}`;
+      pBar2Label.textContent = `${d.bar2}: ${scamLevel}`;
       pBar2Fill.style.width = `${Math.max(6, Math.min(100, b.scamPenalty * 3.2))}%`;
       pBar2Fill.style.background = b.scamPenalty > 0 ? "linear-gradient(90deg,#10b981,#f59e0b,#ef4444)" : "#475569";
 
-      pBar3Label.textContent = `Source Verification: ${srcLevel}`;
+      pBar3Label.textContent = `${d.bar3}: ${srcLevel}`;
       pBar3Fill.style.width = `${Math.max(6, Math.min(100, b.sourceBonus * 4.5))}%`;
       pBar3Fill.style.background = b.sourceBonus > 0 ? (report.isOtpOnly ? "#06b6d4" : "#10b981") : "#475569";
 
@@ -1161,16 +1500,17 @@
     }
 
     function renderBreakdown(b) {
+      const d = t();
       const rows = [
-        { label: "Urgency & Forward Pressure", val: `-${b.urgencyPenalty}`, pct: Math.min(100, b.urgencyPenalty * 2.5), color: "#f59e0b" },
-        { label: "Scam / Phishing Risk", val: `-${b.scamPenalty}`, pct: Math.min(100, b.scamPenalty * 3), color: "#ef4444" },
-        { label: "Hype & Miracle Claims", val: `-${b.hypePenalty}`, pct: Math.min(100, b.hypePenalty * 3), color: "#fb7185" },
-        { label: "Official / Auth Signal Bonus", val: `+${b.sourceBonus}`, pct: Math.min(100, b.sourceBonus * 4), color: "#10b981" }
+        { label: d.meter1, val: `-${b.urgencyPenalty}`, pct: Math.min(100, b.urgencyPenalty * 2.5), color: "#f59e0b" },
+        { label: d.meter2, val: `-${b.scamPenalty}`, pct: Math.min(100, b.scamPenalty * 3), color: "#ef4444" },
+        { label: d.meter3, val: `-${b.hypePenalty}`, pct: Math.min(100, b.hypePenalty * 3), color: "#fb7185" },
+        { label: d.meter4, val: `+${b.sourceBonus}`, pct: Math.min(100, b.sourceBonus * 4), color: "#10b981" }
       ];
       scoreBreakdown.innerHTML = rows.map(r => `
         <div class="meter-row">
           <div class="meter-label">
-            <span>${r.label}</span>
+            <span>${escapeHtml(r.label)}</span>
             <strong style="color:${r.color};">${r.val}</strong>
           </div>
           <div class="meter-track">
@@ -1181,6 +1521,7 @@
     }
 
     function renderReport(report) {
+      const d = t();
       latestReport = report;
       updatePreviewCard(report);
 
@@ -1201,17 +1542,17 @@
       claimsList.innerHTML = report.claims.map(c => `
         <div class="item-box">
           <div class="item-top">
-            <strong>Claim</strong>
-            <span class="item-tag ${c.cls}">${c.status}</span>
+            <strong>${escapeHtml(d.claimLabel)}</strong>
+            <span class="item-tag ${c.cls}">${escapeHtml(c.status)}</span>
           </div>
           <div>${escapeHtml(c.text)}</div>
-          <p>${c.reason}</p>
+          <p>${escapeHtml(c.reason)}</p>
         </div>
       `).join("");
 
       flagsList.innerHTML = report.flags.length
-        ? report.flags.map(f => `<div class="item-box"><strong>🚩 ${f.label}</strong><p>${f.detail}</p></div>`).join("")
-        : `<div class="item-box"><strong>✅ No major red flags</strong><p>No urgent forward pressure, phishing links, or extreme clickbait detected.</p></div>`;
+        ? report.flags.map(f => `<div class="item-box"><strong>🚩 ${escapeHtml(f.label)}</strong><p>${escapeHtml(f.detail)}</p></div>`).join("")
+        : `<div class="item-box"><strong>${escapeHtml(d.noFlagsTitle)}</strong><p>${escapeHtml(d.noFlagsDetail)}</p></div>`;
 
       resultsEl.classList.remove("hidden");
     }
@@ -1233,6 +1574,7 @@
 
     function downloadCard() {
       if (!latestReport) return;
+      const d = t();
       const canvas = document.getElementById("cardCanvas");
       const ctx = canvas.getContext("2d");
 
@@ -1279,8 +1621,8 @@
       ctx.fillStyle = "#fcd34d";
       ctx.font = "600 24px Inter, Arial, sans-serif";
       const flagText = latestReport.flags.length
-        ? "Red flags: " + latestReport.flags.map(f => f.label).slice(0, 3).join(" • ")
-        : "No major red flags detected";
+        ? d.redFlagsPrefix + latestReport.flags.map(f => f.label).slice(0, 3).join(" • ")
+        : d.noFlagsTitle;
       ctx.fillText(flagText, 90, 445);
 
       ctx.fillStyle = "#93a39b";
@@ -1296,17 +1638,18 @@
     function saveHistory(report) {
       try {
         const prev = JSON.parse(localStorage.getItem("pulseverify_v7") || "[]");
-        const next = [report, ...prev.filter(i => i.text !== report.text)].slice(0, 6);
+        const next = [{ text: report.text, score: report.score, badgeCls: report.badgeCls }, ...prev.filter(i => i.text !== report.text)].slice(0, 6);
         localStorage.setItem("pulseverify_v7", JSON.stringify(next));
         renderHistory();
       } catch (e) {}
     }
 
     function renderHistory() {
+      const d = t();
       let items = [];
       try { items = JSON.parse(localStorage.getItem("pulseverify_v7") || "[]"); } catch (e) {}
       if (!items.length) {
-        historyList.innerHTML = `<p class="muted">No checks yet. Click a sample above or paste any message to test.</p>`;
+        historyList.innerHTML = `<p class="muted" id="emptyHistoryText">${escapeHtml(d.emptyHistory)}</p>`;
         return;
       }
       historyList.innerHTML = items.map((item, i) => `
@@ -1322,8 +1665,9 @@
         const items = JSON.parse(localStorage.getItem("pulseverify_v7") || "[]");
         if (items[index]) {
           inputEl.value = items[index].text;
-          charCount.textContent = `${inputEl.value.length} characters`;
-          renderReport(items[index]);
+          charCount.textContent = t().charCount(inputEl.value.length);
+          const report = analyze(items[index].text);
+          renderReport(report);
           resultsEl.scrollIntoView({ behavior: "smooth" });
         }
       } catch (e) {}
@@ -1336,17 +1680,25 @@
 
     async function copySummary() {
       if (!latestReport) return;
-      const msg = `PulseVerify Check: ${latestReport.verdict} (${latestReport.score}/100)\n${latestReport.summary}\nRed flags: ${latestReport.flags.length ? latestReport.flags.map(f => f.label).join(", ") : "None"}`;
+      const d = t();
+      const flagsText = latestReport.flags.length ? latestReport.flags.map(f => f.label).join(", ") : d.redFlagsNone;
+      const msg = `PulseVerify Check: ${latestReport.verdict} (${latestReport.score}/100)\n${latestReport.summary}\n${d.redFlagsPrefix}${flagsText}`;
       try {
         await navigator.clipboard.writeText(msg);
-        copyBtn.textContent = "Copied ✓";
-        setTimeout(() => copyBtn.textContent = "📋 Copy Reply", 1600);
+        copyBtn.dataset.copied = "1";
+        copyBtn.textContent = d.copiedBtn;
+        setTimeout(() => {
+          delete copyBtn.dataset.copied;
+          copyBtn.textContent = t().copyBtn;
+        }, 1600);
       } catch (e) {
         alert(msg);
       }
     }
 
-    renderHistory();
+    let savedLang = "en";
+    try { savedLang = localStorage.getItem("pulseverify_lang") || "en"; } catch (e) {}
+    setLanguage(savedLang);
   </script>
 </body>
 </html>

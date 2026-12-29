@@ -20,12 +20,11 @@ Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline to
 - **One-click Verdict Card PNG export** rendered client-side via HTML5 Canvas, plus a copyable reply summary
 - **Privacy-first local history** stored in the browser (`localStorage`) with no login or backend database
 
-🛠️ Built With
+## 🛠️ Built With
 
-1.HTML5 & Canvas API (for Verdict PNG export)
-2.CSS3 (responsive dark-glass UI, SVG trust gauges)
-3.Vanilla JavaScript (regex-based scoring engine, i18n, localStorage)
-
+1. **HTML5 & Canvas API** (for Verdict PNG export)
+2. **CSS3** (responsive dark-glass UI, SVG trust gauges)
+3. **Vanilla JavaScript** (regex-based scoring engine, i18n, `localStorage`)
 ## Presentation Deck
 A 10-slide **OpenVerse '26 Round 2** deck matching the Midnight Obsidian theme is available above (with clickable links on the closing slide).
 

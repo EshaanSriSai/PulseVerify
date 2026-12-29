@@ -5,14 +5,16 @@ Built for **OpenVerse '26** by **Team Z (Sunkara Eshaan Sri Sai)**.
 - **Live Prototype:** https://eshaansrisai.github.io/PulseVerify/
 - **Repository:** https://github.com/EshaanSriSai/PulseVerify
 - **Presentation (PPT):** https://drive.google.com/file/d/1JPLUhV7u6Xfws6zCCoDCzJuRBLyBLaMp/view?usp=sharing
+
 ## What It Does
 
 Paste any WhatsApp forward, exam alert, bank text, OTP SMS, or viral headline to get:
 
 - **Zero-placeholder standby state (`-- / 100`)** on load—the radar and **Final Declaration** only populate after user interaction or sample selection
 - **Two-column Midnight Obsidian UI** (`#050807`) with emerald (`#10b981`) and amber (`#f59e0b`) accents, `Space Grotesk` + `Inter` typography, and a dynamic right-hand **Live Analysis Preview / Final Declaration** arc gauge
+- **Full multilingual UI (i18n)** supporting **English**, **हिन्दी (Hindi)**, and **తెలుగు (Telugu)** with saved language preference
 - **0–100 Trust Score & rule-based breakdown** (base 72 with urgency, phishing, and hype penalties plus official-source bonuses)
-- **Inline message highlighting** for red flags, official cues, and verification codes
+- **Single-pass inline message highlighting** for red flags, official cues, and verification codes (preventing broken HTML or nested tag leakage)
 - **Claim-by-claim breakdown** (*Verified*, *Misleading*, *Unverified*, *Needs Context*, *OTP / Auth SMS*)
 - **Multilingual OTP & safety guard** detecting English and Tamil verification codes with do-not-share warnings
 - **One-click Verdict Card PNG export** rendered client-side via HTML5 Canvas, plus a copyable reply summary
